@@ -1,0 +1,274 @@
+{
+  "appName": {
+    "message": "Mon Application",
+    "description": "Nom de l'application"
+  },
+  "welcome": {
+    "message": "Bienvenue !",
+    "description": "Message de bienvenue"
+  },
+  "greeting": {
+    "message": "Bonjour, {name} !",
+    "description": "Message de salutation personnalisé",
+    "placeholders": {
+      "name": {
+        "content": "$1",
+        "example": "Alice"
+      }
+    }
+  },
+  "error": {
+    "message": "Une erreur est survenue.",
+    "description": "Message d'erreur générique"
+  },
+  "errorNotFound": {
+    "message": "Ressource introuvable.",
+    "description": "Message d'erreur pour ressource non trouvée"
+  },
+  "button": {
+    "message": "Valider",
+    "description": "Texte du bouton de validation"
+  },
+  "buttonCancel": {
+    "message": "Annuler",
+    "description": "Texte du bouton d'annulation"
+  },
+  "loading": {
+    "message": "Chargement en cours...",
+    "description": "Message affiché pendant le chargement"
+  },
+  "success": {
+    "message": "Opération réussie !",
+    "description": "Message de succès"
+  },
+  "confirmation": {
+    "message": "Êtes-vous sûr ?",
+    "description": "Message de confirmation"
+  },
+  "yes": {
+    "message": "Oui",
+    "description": "Réponse affirmative"
+  },
+  "no": {
+    "message": "Non",
+    "description": "Réponse négative"
+  },
+  "close": {
+    "message": "Fermer",
+    "description": "Texte pour fermer une fenêtre/modale"
+  },
+  "settings": {
+    "message": "Paramètres",
+    "description": "Titre de la section paramètres"
+  },
+  "profile": {
+    "message": "Profil",
+    "description": "Titre de la section profil"
+  },
+  "dashboard": {
+    "message": "Tableau de bord",
+    "description": "Titre du tableau de bord"
+  },
+  "notifications": {
+    "message": "Notifications",
+    "description": "Titre de la section notifications"
+  },
+  "logout": {
+    "message": "Déconnexion",
+    "description": "Texte pour se déconnecter"
+  },
+  "login": {
+    "message": "Connexion",
+    "description": "Texte pour se connecter"
+  },
+  "username": {
+    "message": "Nom d'utilisateur",
+    "description": "Label pour le champ nom d'utilisateur"
+  },
+  "password": {
+    "message": "Mot de passe",
+    "description": "Label pour le champ mot de passe"
+  },
+  "email": {
+    "message": "Adresse e-mail",
+    "description": "Label pour le champ e-mail"
+  },
+  "save": {
+    "message": "Enregistrer",
+    "description": "Texte pour enregistrer des modifications"
+  },
+  "edit": {
+    "message": "Modifier",
+    "description": "Texte pour modifier un élément"
+  },
+  "delete": {
+    "message": "Supprimer",
+    "description": "Texte pour supprimer un élément"
+  },
+  "create": {
+    "message": "Créer",
+    "description": "Texte pour créer un nouvel élément"
+  },
+  "search": {
+    "message": "Rechercher...",
+    "description": "Placeholder pour un champ de recherche"
+  },
+  "filter": {
+    "message": "Filtrer",
+    "description": "Texte pour appliquer un filtre"
+  },
+  "sort": {
+    "message": "Trier",
+    "description": "Texte pour trier des éléments"
+  },
+  "previous": {
+    "message": "Précédent",
+    "description": "Texte pour revenir à l'élément précédent"
+  },
+  "next": {
+    "message": "Suivant",
+    "description": "Texte pour passer à l'élément suivant"
+  },
+  "pageXOfY": {
+    "message": "Page {current} sur {total}",
+    "description": "Pagination : page actuelle sur le total",
+    "placeholders": {
+      "current": {
+        "content": "$1",
+        "example": "1"
+      },
+      "total": {
+        "content": "$2",
+        "example": "10"
+      }
+    }
+  },
+  "itemsPerPage": {
+    "message": "{count} éléments par page",
+    "description": "Nombre d'éléments affichés par page",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "20"
+      }
+    }
+  },
+  "noData": {
+    "message": "Aucune donnée disponible.",
+    "description": "Message affiché lorsqu'il n'y a pas de données"
+  },
+  "dataUpdated": {
+    "message": "Données mises à jour avec succès.",
+    "description": "Message de confirmation de mise à jour des données"
+  },
+  "dataSaved": {
+    "message": "Données enregistrées.",
+    "description": "Message de confirmation d'enregistrement des données"
+  },
+  "dataDeleted": {
+    "message": "Données supprimées.",
+    "description": "Message de confirmation de suppression des données"
+  },
+  "dataCreated": {
+    "message": "Données créées.",
+    "description": "Message de confirmation de création des données"
+  },
+  "invalidInput": {
+    "message": "Entrée invalide.",
+    "description": "Message d'erreur pour entrée invalide"
+  },
+  "requiredField": {
+    "message": "Ce champ est obligatoire.",
+    "description": "Message d'erreur pour champ obligatoire non rempli"
+  },
+  "emailInvalid": {
+    "message": "Adresse e-mail invalide.",
+    "description": "Message d'erreur pour e-mail invalide"
+  },
+  "passwordTooShort": {
+    "message": "Le mot de passe doit contenir au moins 8 caractères.",
+    "description": "Message d'erreur pour mot de passe trop court"
+  },
+  "passwordRequirements": {
+    "message": "Le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial.",
+    "description": "Message d'erreur pour mot de passe ne respectant pas les exigences"
+  },
+  "accountCreated": {
+    "message": "Compte créé avec succès !",
+    "description": "Message de confirmation de création de compte"
+  },
+  "accountExists": {
+    "message": "Un compte avec cette adresse e-mail existe déjà.",
+    "description": "Message d'erreur pour compte existant"
+  },
+  "loginSuccess": {
+    "message": "Connexion réussie !",
+    "description": "Message de confirmation de connexion"
+  },
+  "loginFailed": {
+    "message": "Identifiants invalides.",
+    "description": "Message d'erreur pour échec de connexion"
+  },
+  "logoutSuccess": {
+    "message": "Déconnexion réussie.",
+    "description": "Message de confirmation de déconnexion"
+  },
+  "sessionExpired": {
+    "message": "Votre session a expiré. Veuillez vous reconnecter.",
+    "description": "Message d'erreur pour session expirée"
+  },
+  "theme": {
+    "message": "Thème",
+    "description": "Label pour le sélecteur de thème"
+  },
+  "language": {
+    "message": "Langue",
+    "description": "Label pour le sélecteur de langue"
+  },
+  "darkMode": {
+    "message": "Mode sombre",
+    "description": "Label pour activer le mode sombre"
+  },
+  "lightMode": {
+    "message": "Mode clair",
+    "description": "Label pour activer le mode clair"
+  },
+  "systemDefault": {
+    "message": "Par défaut du système",
+    "description": "Label pour utiliser le thème du système"
+  },
+  "help": {
+    "message": "Aide",
+    "description": "Texte pour accéder à l'aide"
+  },
+  "documentation": {
+    "message": "Documentation",
+    "description": "Texte pour accéder à la documentation"
+  },
+  "support": {
+    "message": "Support",
+    "description": "Texte pour accéder au support"
+  },
+  "contact": {
+    "message": "Contact",
+    "description": "Texte pour accéder aux informations de contact"
+  },
+  "privacyPolicy": {
+    "message": "Politique de confidentialité",
+    "description": "Texte pour accéder à la politique de confidentialité"
+  },
+  "termsOfService": {
+    "message": "Conditions d'utilisation",
+    "description": "Texte pour accéder aux conditions d'utilisation"
+  },
+  "version": {
+    "message": "Version {version}",
+    "description": "Affichage de la version de l'application",
+    "placeholders": {
+      "version": {
+        "content": "$1",
+        "example": "1.0.0"
+      }
+    }
+  }
+}
