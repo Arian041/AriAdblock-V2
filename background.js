@@ -49,23 +49,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-// Écouteur pour les requêtes bloquées (DNR)
-chrome.webRequest.onBeforeRequest.addListener(
-  (details) => {
-    stats.requestsBlocked++;
-    stats.lastUpdate = Date.now();
-    updateBadge();
-    return { cancel: true };
-  },
-  { urls: ["<all_urls>"] },
-  ["blocking"]
-);
 
 // Initialisation au démarrage
 chrome.runtime.onInstalled.addListener(async () => {
   console.log('[Background] Extension installée/mise à jour');
   await initializeDNR();
-  setupPageHook();
+  try { setupPageHook(); } catch (e) { console.error('[Background] page-hook:', e); }
 });
 
 // Gestion des mises à jour dynamiques des règles
