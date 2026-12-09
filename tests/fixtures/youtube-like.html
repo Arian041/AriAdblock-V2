@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>YouTube-like fixture</title></head>
+<body>
+  <!-- vidéo "normale" : ne doit PAS être masquée -->
+  <ytd-player id="player"><video id="video" data-yt3-video-id="abc123" src="movie.mp4"></video></ytd-player>
+  <!-- publicité : doit être masquée -->
+  <div class="ytd-ad-container" id="ad"><span>Publicité</span></div>
+  <div class="video-ads" id="ad2">Ad</div>
+  <div data-ad-id="999">Ad</div>
+  <!-- contenu normal -->
+  <div id="comments">Commentaires</div>
+  <div id="secondary">Recommandations</div>
+</body>
+</html>
