@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Options</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="options-container">
+        <header class="options-header">
+            <h1>Extension Settings</h1>
+            <div class="version">v1.0.0</div>
+        </header>
+
+        <div class="options-tabs">
+            <button class="tab-button active" data-tab="stats">Stats</button>
+            <button class="tab-button" data-tab="whitelist">Whitelist</button>
+            <button class="tab-button" data-tab="filters">Custom Filters</button>
+        </div>
+
+        <div class="tab-content active" id="stats-tab">
+            <div class="stats-section">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="opt-stats-blocked">0</div>
+                        <div class="stat-label">Blocked Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="opt-stats-allowed">0</div>
+                        <div class="stat-label">Allowed Today</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="opt-stats-total">0</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                </div>
+                <div class="stats-actions">
+                    <button id="reset-stats">Reset Statistics</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="whitelist-tab">
+            <div class="whitelist-section">
+                <h2>Whitelist Management</h2>
+                <div class="whitelist-controls">
+                    <input type="text" id="opt-whitelist-input" placeholder="Enter URL to whitelist">
+                    <button id="opt-whitelist-add">Add</button>
+                </div>
+                <div class="whitelist-actions">
+                    <button id="export-whitelist">Export</button>
+                    <button id="import-whitelist">Import</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+                <div class="whitelist-list" id="opt-whitelist-list">
+                    <!-- Whitelisted URLs will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content" id="filters-tab">
+            <div class="filters-section">
+                <h2>Custom Filters</h2>
+                <div class="filter-controls">
+                    <input type="text" id="filter-input" placeholder="Enter filter pattern">
+                    <button id="filter-add">Add Filter</button>
+                </div>
+                <div class="filters-list" id="filters-list">
+                    <!-- Custom filters will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>
