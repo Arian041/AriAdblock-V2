@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "name": "Default Ruleset",
+  "description": "Ensemble de règles DNR par défaut pour le blocage et la modification de requêtes",
+  "rule_resources": [
+    {
+      "id": "block-malicious-domains",
+      "enabled": true,
+      "path": "blocklists/malicious_domains.json"
+    },
+    {
+      "id": "block-trackers",
+      "enabled": true,
+      "path": "blocklists/trackers.json"
+    }
+  ],
+  "rules": [
+    {
+      "id": 1,
+      "priority": 1,
+      "action": {
+        "type": "block"
+      },
+      "condition": {
+        "urlFilter": "||evil.com/*",
+        "resourceTypes": ["main_frame", "sub_frame", "image", "script", "stylesheet", "object", "xmlhttprequest", "other"]
+      }
+    },
+    {
+      "id": 2,
+      "priority": 1,
+      "action": {
+        "type": "block"
+      },
+      "condition": {
+        "urlFilter": "||tracking-domain.com/*",
+        "resourceTypes": ["image", "script", "xmlhttprequest"]
+      }
+    },
+    {
+      "id": 3,
+      "priority": 2,
+      "action": {
+        "type": "modifyHeaders",
+        "requestHeaders": [
+          {
+            "header": "referer",
+            "operation": "set",
+            "value": "https://example.com"
+          }
+        ]
+      },
+      "condition": {
+        "urlFilter": "||example.com/*",
+        "resourceTypes": ["main_frame"]
+      }
+    },
+    {
+      "id": 4,
+      "priority": 3,
+      "action": {
+        "type": "allowAllRequests"
+      },
+      "condition": {
+        "urlFilter": "||allowed-site.com/*",
+        "resourceTypes": ["main_frame"]
+      }
+    }
+  ]
+}
