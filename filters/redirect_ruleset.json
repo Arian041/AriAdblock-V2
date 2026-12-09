@@ -1,19 +1,5 @@
 {
-  "version": "1.0",
-  "name": "Redirect Ruleset",
-  "description": "Ensemble de règles DNR pour les redirections HTTP vers HTTPS et mappings d'URLs",
-  "rule_resources": [
-    {
-      "id": "https-redirect",
-      "enabled": true,
-      "path": "redirects/https_redirect.json"
-    },
-    {
-      "id": "url-mappings",
-      "enabled": true,
-      "path": "redirects/url_mappings.json"
-    }
-  ],
+  "version": 1,
   "rules": [
     {
       "id": 101,
@@ -21,54 +7,46 @@
       "action": {
         "type": "redirect",
         "redirect": {
-          "url": "https://{hostname}{pathname}{search}"
+          "url": "https://www.example.org/"
         }
       },
       "condition": {
-        "urlFilter": "http://*/*",
-        "resourceTypes": ["main_frame"]
+        "urlFilter": "*://*.olddomain.com/*",
+        "resourceTypes": [
+          "main_frame"
+        ]
       }
     },
     {
       "id": 102,
-      "priority": 1,
-      "action": {
-        "type": "redirect",
-        "redirect": {
-          "url": "https://example.com/new-path"
-        }
-      },
-      "condition": {
-        "urlFilter": "https://old.example.com/*",
-        "resourceTypes": ["main_frame"]
-      }
-    },
-    {
-      "id": 103,
       "priority": 2,
       "action": {
         "type": "redirect",
         "redirect": {
-          "url": "https://cdn.example.com/assets/{pathname}"
+          "url": "https://www.example.org/new-page"
         }
       },
       "condition": {
-        "urlFilter": "https://old-cdn.example.com/*",
-        "resourceTypes": ["script", "stylesheet", "image"]
+        "urlFilter": "*://*.olddomain.com/old-page",
+        "resourceTypes": [
+          "main_frame"
+        ]
       }
     },
     {
-      "id": 104,
+      "id": 103,
       "priority": 3,
       "action": {
         "type": "redirect",
         "redirect": {
-          "url": "https://api.example.com/v2{pathname}"
+          "url": "https://www.secure-site.com/login"
         }
       },
       "condition": {
-        "urlFilter": "https://api.example.com/v1/*",
-        "resourceTypes": ["xmlhttprequest"]
+        "urlFilter": "*://*.insecure-site.com/login*",
+        "resourceTypes": [
+          "main_frame"
+        ]
       }
     }
   ]
