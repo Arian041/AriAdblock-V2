@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "name": "Redirect Ruleset",
+  "description": "Ensemble de règles DNR pour les redirections HTTP vers HTTPS et mappings d'URLs",
+  "rule_resources": [
+    {
+      "id": "https-redirect",
+      "enabled": true,
+      "path": "redirects/https_redirect.json"
+    },
+    {
+      "id": "url-mappings",
+      "enabled": true,
+      "path": "redirects/url_mappings.json"
+    }
+  ],
+  "rules": [
+    {
+      "id": 101,
+      "priority": 1,
+      "action": {
+        "type": "redirect",
+        "redirect": {
+          "url": "https://{hostname}{pathname}{search}"
+        }
+      },
+      "condition": {
+        "urlFilter": "http://*/*",
+        "resourceTypes": ["main_frame"]
+      }
+    },
+    {
+      "id": 102,
+      "priority": 1,
+      "action": {
+        "type": "redirect",
+        "redirect": {
+          "url": "https://example.com/new-path"
+        }
+      },
+      "condition": {
+        "urlFilter": "https://old.example.com/*",
+        "resourceTypes": ["main_frame"]
+      }
+    },
+    {
+      "id": 103,
+      "priority": 2,
+      "action": {
+        "type": "redirect",
+        "redirect": {
+          "url": "https://cdn.example.com/assets/{pathname}"
+        }
+      },
+      "condition": {
+        "urlFilter": "https://old-cdn.example.com/*",
+        "resourceTypes": ["script", "stylesheet", "image"]
+      }
+    },
+    {
+      "id": 104,
+      "priority": 3,
+      "action": {
+        "type": "redirect",
+        "redirect": {
+          "url": "https://api.example.com/v2{pathname}"
+        }
+      },
+      "condition": {
+        "urlFilter": "https://api.example.com/v1/*",
+        "resourceTypes": ["xmlhttprequest"]
+      }
+    }
+  ]
+}
