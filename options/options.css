@@ -1,12 +1,13 @@
 :root {
     --primary-color: #4a6baf;
     --secondary-color: #f8f9fa;
-    --accent-color: #ff6b6b;
-    --success-color: #51cf66;
     --text-color: #333;
-    --light-gray: #e9ecef;
-    --border-radius: 8px;
-    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --light-text: #666;
+    --border-color: #e0e0e0;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 * {
@@ -17,206 +18,119 @@
 }
 
 body {
-    width: 600px;
+    width: 500px;
     background-color: var(--secondary-color);
     color: var(--text-color);
-    padding: 20px;
 }
 
 .options-container {
-    padding: 16px;
+    padding: 20px;
 }
 
 .options-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    text-align: center;
     margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--light-gray);
 }
 
 .options-header h1 {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 1.3rem;
     color: var(--primary-color);
 }
 
-.version {
-    font-size: 12px;
-    color: #6c757d;
+.options-section {
+    margin-bottom: 25px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: var(--shadow);
 }
 
-.options-tabs {
+.options-section h2 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.stats-container {
     display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid var(--light-gray);
+    flex-direction: column;
+    gap: 10px;
 }
 
-.tab-button {
-    padding: 10px 16px;
-    background-color: var(--light-gray);
-    border: none;
-    border-radius: var(--border-radius) var(--border-radius) 0 0;
-    cursor: pointer;
-    font-size: 14px;
-    transition: background-color 0.2s;
-}
-
-.tab-button.active {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-.tab-content {
-    display: none;
-    padding: 16px;
-    border: 1px solid var(--light-gray);
-    border-radius: 0 0 var(--border-radius) var(--border-radius);
-    background-color: white;
-}
-
-.tab-content.active {
-    display: block;
-}
-
-.stats-section, .whitelist-section, .filters-section {
-    margin-bottom: 20px;
-}
-
-.stats-section h2, .whitelist-section h2, .filters-section h2 {
-    font-size: 18px;
-    font-weight: 500;
-    margin-bottom: 16px;
-    color: var(--text-color);
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-.stat-card {
-    background-color: white;
-    padding: 12px;
-    border-radius: var(--border-radius);
-    box-shadow: var(--box-shadow);
-    text-align: center;
-}
-
-.stat-value {
-    font-size: 20px;
-    font-weight: bold;
-    color: var(--primary-color);
-    margin-bottom: 4px;
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
 }
 
 .stat-label {
-    font-size: 12px;
-    color: #6c757d;
+    font-weight: 500;
 }
 
-.stats-actions {
-    text-align: right;
+.stat-value {
+    color: var(--primary-color);
+    font-weight: bold;
 }
 
-.stats-actions button {
-    padding: 8px 16px;
-    background-color: var(--accent-color);
-    color: white;
-    border: none;
-    border-radius: var(--border-radius);
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.stats-actions button:hover {
-    background-color: #e55a5a;
-}
-
-.whitelist-controls, .filter-controls {
+.whitelist-input, .filter-input {
     display: flex;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 15px;
 }
 
-.whitelist-controls input, .filter-controls input {
+.whitelist-input input, #filter-input {
     flex: 1;
     padding: 8px;
-    border: 1px solid var(--light-gray);
-    border-radius: var(--border-radius);
-    font-size: 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.9rem;
 }
 
-.whitelist-controls button, .filter-controls button {
-    padding: 8px 16px;
+.whitelist-input button, #add-filter {
+    padding: 8px 15px;
     background-color: var(--primary-color);
     color: white;
     border: none;
-    border-radius: var(--border-radius);
+    border-radius: 4px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 0.9rem;
 }
 
-.whitelist-controls button:hover, .filter-controls button:hover {
+.whitelist-input button:hover, #add-filter:hover {
     background-color: #3a5a9f;
 }
 
-.whitelist-actions {
+.whitelist-list, .filter-list {
     display: flex;
+    flex-direction: column;
     gap: 8px;
-    margin-bottom: 12px;
 }
 
-.whitelist-actions button {
-    padding: 8px 16px;
-    background-color: var(--success-color);
-    color: white;
-    border: none;
-    border-radius: var(--border-radius);
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.whitelist-actions button:hover {
-    background-color: #40a945;
-}
-
-.whitelist-list, .filters-list {
-    max-height: 300px;
-    overflow-y: auto;
-    border: 1px solid var(--light-gray);
-    border-radius: var(--border-radius);
-    padding: 8px;
-    background-color: white;
-}
-
-.filter-item, .whitelist-item {
+.whitelist-item, .filter-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 6px 0;
-    border-bottom: 1px solid var(--light-gray);
+    padding: 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
 }
 
-.filter-item:last-child, .whitelist-item:last-child {
-    border-bottom: none;
+.whitelist-item span, .filter-item span {
+    font-size: 0.9rem;
 }
 
-.filter-pattern, .whitelist-url {
-    font-size: 13px;
-    color: var(--text-color);
-    flex: 1;
-    margin-right: 8px;
-}
-
-.remove-filter, .remove-whitelist {
-    background: none;
+.whitelist-item button, .filter-item button {
+    background-color: var(--danger-color);
+    color: white;
     border: none;
-    color: var(--accent-color);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
     cursor: pointer;
-    font-size: 16px;
+}
+
+.whitelist-item button:hover, .filter-item button:hover {
+    background-color: #c82333;
 }
