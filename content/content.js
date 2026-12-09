@@ -1,128 +1,189 @@
-// ==UserScript==
-// @name         Cosmetic Filters & YouTube Redirect
-// @namespace    http://tampermonkey.net/
-// @version      1.0
-// @description  Applique des filtres cosmétiques, gère les cookies et redirige YouTube vers Invidious
-// @author       Dev Expert Senior
-// @match        *://*/*
-// @match        *://youtube.com/*
-// @match        *://www.youtube.com/*
-// @match        *://youtu.be/*
-// @grant        none
-// @connect      *
-// ==/UserScript==
+/**
+ * Extension de filtrage et de personnalisation de contenu
+ * Fonctionnalités :
+ * - Filtres cosmétiques (masquage d'éléments, styles personnalisés)
+ * - Gestion des cookies (blocage/autorisation)
+ * - Spécificités YouTube (masquage de suggestions, redirections)
+ * - Gestion des redirections conditionnelles
+ */
 
-(function() {
-    'use strict';
+// =============================================
+// CONFIGURATION GLOBALE
+// =============================================
+const config = {
+    // Filtres cosmétiques
+    cosmeticFilters: {
+        // Masquage d'éléments par sélecteur CSS
+        selectors: [
+            // YouTube
+            '.ytd-ad-container, .video-ads, .ad-showing',
+            '#secondary, #related, .ytd-watch-next-secondary-results-renderer',
+            '#comments',
+            '[data-ad-id], [data-yt3-video-id]',
+            '.yt-social-share-buttons',
+            '.ytd-reel-shelf-renderer, .ytd-rich-item-renderer',
+            // Éléments de tracking généraux
+            '.ad-container, .tracking-pixel',
+            // Boutons de partage
+            '.share-buttons'
+        ]
+    },
 
-    // ======================
-    // 1. REDIRECTION YOUTUBE
-    // ======================
-    const redirectYouTube = () => {
-        const currentUrl = window.location.href;
-        if (currentUrl.includes('youtube.com') || currentUrl.includes('youtu.be')) {
-            // Utilisation d'une regex pour extraire l'ID vidéo de manière robuste
-            const videoIdMatch = currentUrl.match(/(?:v=|\/)([^&]+)/);
-            if (videoIdMatch && videoIdMatch[1]) {
-                const videoId = videoIdMatch[1];
-                const invidiousInstance = 'https://invidious.flokinet.to'; // Instance Invidious configurable
-                window.location.replace(`${invidiousInstance}/watch?v=${videoId}`);
-            }
-        }
-    };
-
-    // Exécuter la redirection au chargement de la page
-    redirectYouTube();
-
-    // ======================
-    // 2. GESTION DES COOKIES
-    // ======================
-    const cookieManager = {
-        // Liste des cookies à bloquer/supprimer
+    // Règles de cookies
+    cookieRules: {
+        // Liste des cookies à bloquer (exemples)
         blockedCookies: [
-            'YSC', // YouTube recommendations tracking
-            'PREF', // YouTube preferences
-            'VISITOR_INFO1_LIVE', // YouTube tracking
-            '__Secure-YOUTUBE_API_KEY', // API key
-            'SID', // Session ID
-            'SSID', // Session ID
-            'HSID' // Session ID
+            'ads', 'tracking', 'doubleclick', 'googlesyndication',
+            'youtube_ads', 'youtube_tracking', 'session_id',
+            'analytics', 'ga', 'gid'
         ],
 
-        // Supprimer les cookies bloqués
-        removeBlockedCookies: () => {
-            cookieManager.blockedCookies.forEach(cookieName => {
-                document.cookie = `${cookieName}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
-            });
-        },
+        // Liste des cookies autorisés (exemples)
+        allowedCookies: [
+            'preferences', 'language', 'user_token', 'session'
+        ]
+    },
 
-        // Modifier les cookies pour limiter le tracking
-        modifyTrackingCookies: () => {
-            document.cookie = 'CONSENT=PENDING+1; expires=Fri, 01 Jan 2038 00:00:00 UTC; path=/';
-            document.cookie = 'NID=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+    // Règles de redirection
+    redirectRules: {
+        // Rediriger vers une page spécifique si l'URL contient certains mots
+        conditions: [
+            {
+                pattern: /youtube\.com\/watch\?v=/,
+                redirectTo: (url) => {
+                    try {
+                        const videoId = url.match(/v=([^&]+)/)[1];
+                        return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+                    } catch (e) {
+                        console.error('Erreur dans la redirection YouTube:', e);
+                        return null;
+                    }
+                }
+            },
+            {
+                pattern: /google\.com\/search/,
+                redirectTo: 'https://www.startpage.com/do/dsearch?query='
+            },
+            {
+                pattern: /facebook\.com\/.*\/videos\//,
+                redirectTo: (url) => {
+                    try {
+                        const videoId = url.match(/\/videos\/([^/?]+)/)[1];
+                        return `https://www.facebook.com/watch/?v=${videoId}`;
+                    } catch (e) {
+                        console.error('Erreur dans la redirection Facebook:', e);
+                        return null;
+                    }
+                }
+            }
+        ]
+    }
+};
+
+// =============================================
+// FONCTIONS PRINCIPALES
+// =============================================
+
+/**
+ * Applique les filtres cosmétiques au DOM
+ */
+function applyCosmeticFilters() {
+    // Créer et injecter les styles personnalisés
+    const styleElement = document.createElement('style');
+    styleElement.textContent = `
+        /* Masquage des éléments YouTube */
+        .ytd-ad-container,
+        .video-ads,
+        .ad-showing,
+        #secondary,
+        #related,
+        .ytd-watch-next-secondary-results-renderer,
+        #comments,
+        [data-ad-id],
+        [data-yt3-video-id],
+        .yt-social-share-buttons,
+        .ytd-reel-shelf-renderer,
+        .ytd-rich-item-renderer,
+        /* Masquage des éléments de tracking */
+        .ad-container,
+        .tracking-pixel,
+        .share-buttons {
+            display: none !important;
         }
-    };
 
-    // Exécuter la gestion des cookies au chargement
-    cookieManager.removeBlockedCookies();
-    cookieManager.modifyTrackingCookies();
+        /* Style pour les vidéos YouTube */
+        ytd-player {
+            background-color: #000000 !important;
+        }
+    `;
+    document.head.appendChild(styleElement);
+}
 
-    // ======================
-    // 3. FILTRES COSMÉTIQUES
-    // ======================
-    const applyCosmeticFilters = () => {
-        // Styles CSS à injecter
-        const style = document.createElement('style');
-        style.textContent = `
-            /* Masquage des éléments YouTube non essentiels */
-            #related, #comments, #secondary-info, #top-level-buttons-computed,
-            ytd-comment-renderer, ytd-reel-player-renderer, ytd-guide-renderer,
-            tp-yt-paper-tab, ytd-thumbnail, ytd-rich-item-renderer,
-            ytd-video-primary-info-renderer #top-level-buttons-computed,
-            ytd-video-secondary-info-renderer #description,
-            ytd-video-secondary-info-renderer #subscribe-button,
-            ytd-video-renderer:not(#player),
-            ytd-rich-section-renderer, ytd-item-section-renderer,
-            ytd-playlist-panel-renderer, ytd-feed-filter-chip-bar-renderer,
-            ytd-notification-topbar-button-renderer, ytd-topbar-menu-button-renderer,
-            ytd-masthead, ytd-rich-grid-renderer, ytd-rich-grid-media,
-            ytd-video-meta-block, ytd-playlist-video-list-renderer,
-            ytd-playlist-header-renderer, ytd-video-owner-renderer {
-                display: none !important;
+/**
+ * Gère les cookies bloqués et autorisés
+ */
+function manageCookies() {
+    // Supprimer les cookies bloqués
+    config.cookieRules.blockedCookies.forEach(cookieName => {
+        const cookies = document.cookie.split(';');
+        cookies.forEach(cookie => {
+            const [name] = cookie.trim().split('=');
+            if (name.includes(cookieName)) {
+                document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
             }
-
-            /* Style personnalisé pour le fond */
-            body {
-                background-color: #f5f5f5 !important;
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
-            }
-
-            /* Style pour les liens */
-            a {
-                color: #1a73e8 !important;
-                text-decoration: none !important;
-            }
-
-            /* Style pour les boutons */
-            button, ytd-button-renderer {
-                background-color: #f1f3f4 !important;
-                border: 1px solid #dadce0 !important;
-            }
-        `;
-        document.head.appendChild(style);
-    };
-
-    // Appliquer les filtres immédiatement
-    applyCosmeticFilters();
-
-    // Réappliquer les filtres si de nouveaux éléments sont ajoutés (MutationObserver)
-    const observer = new MutationObserver(() => {
-        applyCosmeticFilters();
+        });
     });
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-        attributes: false,
-        characterData: false
+
+    // Vérifier les cookies autorisés
+    const currentCookies = document.cookie.split(';').map(c => c.trim().split('=')[0]);
+    config.cookieRules.allowedCookies.forEach(cookieName => {
+        if (!currentCookies.includes(cookieName)) {
+            console.warn(`Cookie autorisé manquant: ${cookieName}`);
+        }
     });
-})();
+}
+
+/**
+ * Gère les redirections conditionnelles
+ */
+function handleRedirects() {
+    const currentUrl = window.location.href;
+
+    for (const rule of config.redirectRules.conditions) {
+        if (rule.pattern.test(currentUrl)) {
+            try {
+                const redirectUrl = typeof rule.redirectTo === 'function'
+                    ? rule.redirectTo(currentUrl)
+                    : rule.redirectTo;
+
+                if (redirectUrl) {
+                    window.location.href = redirectUrl;
+                    return; // Arrêter après la première redirection applicable
+                }
+            } catch (error) {
+                console.error('Erreur lors de la redirection:', error);
+            }
+        }
+    }
+}
+
+// =============================================
+// INITIALISATION
+// =============================================
+
+// Appliquer les filtres cosmétiques dès le chargement
+applyCosmeticFilters();
+
+// Gérer les cookies
+manageCookies();
+
+// Vérifier les redirections
+handleRedirects();
+
+// Écouter les changements de cookies
+window.addEventListener('load', () => {
+    const cookieObserver = new MutationObserver(() => {
+        manageCookies();
+    });
+    cookieObserver.observe(document, { subtree: true, childList: true });
+});
