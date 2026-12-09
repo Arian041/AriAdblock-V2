@@ -1,136 +1,95 @@
-// DOM Elements
-const toggleMainFeature = document.getElementById('toggleMainFeature');
-const toggleNotifications = document.getElementById('toggleNotifications');
-const toggleTracking = document.getElementById('toggleTracking');
-const statsBlocked = document.getElementById('stats-blocked');
-const statsAllowed = document.getElementById('stats-allowed');
-const statsTotal = document.getElementById('stats-total');
-const whitelistInput = document.getElementById('whitelist-input');
-const whitelistAddBtn = document.getElementById('whitelist-add');
-const whitelistList = document.getElementById('whitelist-list');
-const openOptionsBtn = document.getElementById('open-options');
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialisation des données mock
+    let stats = {
+        todayBlocked: 0,
+        totalBlocked: 0,
+        timeSaved: 0
+    };
 
-// Sample data
-let stats = {
-    blocked: 0,
-    allowed: 0,
-    total: 0
-};
+    let whitelist = [
+        'twitter.com',
+        'youtube.com'
+    ];
 
-let whitelist = [
-    'example.com',
-    'test.org'
-];
-
-// Initialize popup
-function initPopup() {
-    // Load saved data from chrome.storage
-    chrome.storage.sync.get(['stats', 'whitelist'], (data) => {
-        if (data.stats) stats = data.stats;
-        if (data.whitelist) whitelist = data.whitelist;
-
-        updateStatsDisplay();
-        renderWhitelist();
-    });
-
-    // Set toggle states
-    chrome.storage.sync.get(['settings'], (data) => {
-        if (data.settings) {
-            toggleMainFeature.checked = data.settings.mainFeature || false;
-            toggleNotifications.checked = data.settings.notifications || false;
-            toggleTracking.checked = data.settings.tracking || false;
+    // Charger les données depuis chrome.storage si disponibles
+    chrome.storage.local.get(['stats', 'whitelist'], function(result) {
+        if (result.stats) {
+            stats = result.stats;
+            updateStatsDisplay();
+        }
+        if (result.whitelist) {
+            whitelist = result.whitelist;
+            updateWhitelistDisplay();
         }
     });
 
-    // Event listeners
-    toggleMainFeature.addEventListener('change', (e) => {
-        chrome.storage.sync.set({ 'settings.mainFeature': e.target.checked });
-    });
-
-    toggleNotifications.addEventListener('change', (e) => {
-        chrome.storage.sync.set({ 'settings.notifications': e.target.checked });
-    });
-
-    toggleTracking.addEventListener('change', (e) => {
-        chrome.storage.sync.set({ 'settings.tracking': e.target.checked });
-    });
-
-    whitelistAddBtn.addEventListener('click', addToWhitelist);
-    whitelistInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') addToWhitelist();
-    });
-
-    openOptionsBtn.addEventListener('click', () => {
-        chrome.runtime.openOptionsPage();
-    });
-}
-
-// Update stats display
-function updateStatsDisplay() {
-    statsBlocked.textContent = stats.blocked;
-    statsAllowed.textContent = stats.allowed;
-    statsTotal.textContent = stats.total;
-}
-
-// Render whitelist items
-function renderWhitelist() {
-    whitelistList.innerHTML = '';
-    whitelist.forEach((url, index) => {
-        const whitelistItem = document.createElement('div');
-        whitelistItem.className = 'whitelist-item';
-
-        const whitelistUrl = document.createElement('div');
-        whitelistUrl.className = 'whitelist-url';
-        whitelistUrl.textContent = url;
-
-        const removeBtn = document.createElement('button');
-        removeBtn.className = 'remove-whitelist';
-        removeBtn.innerHTML = '&times;';
-        removeBtn.addEventListener('click', () => removeFromWhitelist(index));
-
-        whitelistItem.appendChild(whitelistUrl);
-        whitelistItem.appendChild(removeBtn);
-        whitelistList.appendChild(whitelistItem);
-    });
-}
-
-// Add URL to whitelist
-function addToWhitelist() {
-    const url = whitelistInput.value.trim();
-    if (!url) return;
-
-    if (!whitelist.includes(url)) {
-        whitelist.push(url);
-        chrome.storage.sync.set({ whitelist: whitelist }, () => {
-            renderWhitelist();
-            whitelistInput.value = '';
-        });
-    } else {
-        alert('This URL is already in the whitelist!');
+    // Mettre à jour l'affichage des statistiques
+    function updateStatsDisplay() {
+        document.getElementById('today-blocked').textContent = stats.todayBlocked;
+        document.getElementById('total-blocked').textContent = stats.totalBlocked;
+        document.getElementById('time-saved').textContent = `${stats.timeSaved}h`;
     }
-}
 
-// Remove URL from whitelist
-function removeFromWhitelist(index) {
-    whitelist.splice(index, 1);
-    chrome.storage.sync.set({ whitelist: whitelist }, () => {
-        renderWhitelist();
+    // Mettre à jour l'affichage de la whitelist
+    function updateWhitelistDisplay() {
+        const whitelistList = document.getElementById('whitelist-list');
+        whitelistList.innerHTML = '';
+
+        whitelist.forEach(domain => {
+            const item = document.createElement('div');
+            item.className = 'whitelist-item';
+
+            const span = document.createElement('span');
+            span.textContent = domain;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.textContent = 'Supprimer';
+            removeBtn.addEventListener('click', () => removeFromWhitelist(domain));
+
+            item.appendChild(span);
+            item.appendChild(removeBtn);
+            whitelistList.appendChild(item);
+        });
+    }
+
+    // Ajouter un domaine à la whitelist
+    document.getElementById('add-to-whitelist').addEventListener('click', function() {
+        const input = document.getElementById('whitelist-input');
+        const domain = input.value.trim().toLowerCase();
+
+        if (domain && !whitelist.includes(domain)) {
+            whitelist.push(domain);
+            chrome.storage.local.set({ whitelist: whitelist }, function() {
+                updateWhitelistDisplay();
+                input.value = '';
+            });
+        }
     });
-}
 
-// Simulate stats update (for demo purposes)
-function simulateStatsUpdate() {
-    stats.blocked += Math.floor(Math.random() * 5);
-    stats.allowed += Math.floor(Math.random() * 10);
-    stats.total = stats.blocked + stats.allowed;
+    // Supprimer un domaine de la whitelist
+    function removeFromWhitelist(domain) {
+        whitelist = whitelist.filter(d => d !== domain);
+        chrome.storage.local.set({ whitelist: whitelist }, function() {
+            updateWhitelistDisplay();
+        });
+    }
 
-    chrome.storage.sync.set({ stats: stats }, () => {
-        updateStatsDisplay();
+    // Gestion des toggles
+    document.getElementById('toggle-blocking').addEventListener('change', function() {
+        chrome.storage.local.set({ blockingEnabled: this.checked });
     });
-}
 
-// Initialize the popup when loaded
-document.addEventListener('DOMContentLoaded', initPopup);
+    document.getElementById('toggle-notifications').addEventListener('change', function() {
+        chrome.storage.local.set({ notificationsEnabled: this.checked });
+    });
 
-// For demo purposes, update stats every 5 seconds
-setInterval(simulateStatsUpdate, 5000);
+    // Charger l'état des toggles
+    chrome.storage.local.get(['blockingEnabled', 'notificationsEnabled'], function(result) {
+        if (result.blockingEnabled !== undefined) {
+            document.getElementById('toggle-blocking').checked = result.blockingEnabled;
+        }
+        if (result.notificationsEnabled !== undefined) {
+            document.getElementById('toggle-notifications').checked = result.notificationsEnabled;
+        }
+    });
+});
