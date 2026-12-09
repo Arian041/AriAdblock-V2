@@ -1,74 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Extension Options</title>
+    <title>Paramètres - Contrôleur</title>
     <link rel="stylesheet" href="options.css">
 </head>
 <body>
     <div class="options-container">
         <header class="options-header">
-            <h1>Extension Settings</h1>
-            <div class="version">v1.0.0</div>
+            <h1>Paramètres</h1>
         </header>
 
-        <div class="options-tabs">
-            <button class="tab-button active" data-tab="stats">Stats</button>
-            <button class="tab-button" data-tab="whitelist">Whitelist</button>
-            <button class="tab-button" data-tab="filters">Custom Filters</button>
-        </div>
-
-        <div class="tab-content active" id="stats-tab">
-            <div class="stats-section">
-                <h2>Statistics</h2>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value" id="opt-stats-blocked">0</div>
-                        <div class="stat-label">Blocked Today</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="opt-stats-allowed">0</div>
-                        <div class="stat-label">Allowed Today</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value" id="opt-stats-total">0</div>
-                        <div class="stat-label">Total Requests</div>
-                    </div>
+        <div class="options-section">
+            <h2>Statistiques</h2>
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-label">Sites bloqués aujourd'hui:</span>
+                    <span class="stat-value" id="today-blocked">0</span>
                 </div>
-                <div class="stats-actions">
-                    <button id="reset-stats">Reset Statistics</button>
+                <div class="stat-item">
+                    <span class="stat-label">Total bloqué:</span>
+                    <span class="stat-value" id="total-blocked">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Temps économisé:</span>
+                    <span class="stat-value" id="time-saved">0h</span>
                 </div>
             </div>
         </div>
 
-        <div class="tab-content" id="whitelist-tab">
-            <div class="whitelist-section">
-                <h2>Whitelist Management</h2>
-                <div class="whitelist-controls">
-                    <input type="text" id="opt-whitelist-input" placeholder="Enter URL to whitelist">
-                    <button id="opt-whitelist-add">Add</button>
+        <div class="options-section">
+            <h2>Whitelist</h2>
+            <div class="whitelist-container">
+                <div class="whitelist-input">
+                    <input type="text" id="whitelist-input" placeholder="Ajouter un domaine (ex: facebook.com)" autocomplete="off">
+                    <button id="add-to-whitelist">Ajouter</button>
                 </div>
-                <div class="whitelist-actions">
-                    <button id="export-whitelist">Export</button>
-                    <button id="import-whitelist">Import</button>
-                    <input type="file" id="import-file" accept=".json" style="display: none;">
-                </div>
-                <div class="whitelist-list" id="opt-whitelist-list">
-                    <!-- Whitelisted URLs will appear here -->
+                <div class="whitelist-list" id="whitelist-list">
+                    <!-- Liste dynamique ici -->
                 </div>
             </div>
         </div>
 
-        <div class="tab-content" id="filters-tab">
-            <div class="filters-section">
-                <h2>Custom Filters</h2>
-                <div class="filter-controls">
-                    <input type="text" id="filter-input" placeholder="Enter filter pattern">
-                    <button id="filter-add">Add Filter</button>
+        <div class="options-section">
+            <h2>Filtres personnalisés</h2>
+            <div class="filters-container">
+                <div class="filter-input">
+                    <input type="text" id="filter-input" placeholder="Ajouter un filtre (ex: *facebook*)" autocomplete="off">
+                    <button id="add-filter">Ajouter</button>
                 </div>
-                <div class="filters-list" id="filters-list">
-                    <!-- Custom filters will appear here -->
+                <div class="filter-list" id="filter-list">
+                    <!-- Liste dynamique ici -->
                 </div>
             </div>
         </div>
