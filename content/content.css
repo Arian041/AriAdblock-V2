@@ -1,38 +1,67 @@
-/* Fichier CSS séparé pour les styles cosmétiques */
-/* Ce fichier est optionnel car les styles sont déjà injectés par content.js */
-/* Il est fourni pour permettre une personnalisation externe si nécessaire */
+/*
+ * Styles cosmétiques pour l'extension de filtrage
+ * Contient les styles pour masquer les éléments indésirables
+ * et personnaliser l'affichage des sites cibles
+ */
 
-/* Masquage des éléments YouTube non essentiels */
-#related, #comments, #secondary-info, #top-level-buttons-computed,
-ytd-comment-renderer, ytd-reel-player-renderer, ytd-guide-renderer,
-tp-yt-paper-tab, ytd-thumbnail, ytd-rich-item-renderer,
-ytd-video-primary-info-renderer #top-level-buttons-computed,
-ytd-video-secondary-info-renderer #description,
-ytd-video-secondary-info-renderer #subscribe-button,
-ytd-video-renderer:not(#player),
-ytd-rich-section-renderer, ytd-item-section-renderer,
-ytd-playlist-panel-renderer, ytd-feed-filter-chip-bar-renderer,
-ytd-notification-topbar-button-renderer, ytd-topbar-menu-button-renderer,
-ytd-masthead, ytd-rich-grid-renderer, ytd-rich-grid-media,
-ytd-video-meta-block, ytd-playlist-video-list-renderer,
-ytd-playlist-header-renderer, ytd-video-owner-renderer {
+/* Masquage des éléments YouTube */
+.ytd-ad-container,
+.video-ads,
+.ad-showing,
+#secondary,
+#related,
+.ytd-watch-next-secondary-results-renderer,
+#comments,
+[data-ad-id],
+[data-yt3-video-id],
+.yt-social-share-buttons,
+.ytd-reel-shelf-renderer,
+.ytd-rich-item-renderer {
     display: none !important;
 }
 
-/* Style personnalisé pour le fond */
-body {
-    background-color: #f5f5f5 !important;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+/* Style pour les vidéos YouTube */
+ytd-player {
+    background-color: #000000 !important;
 }
 
-/* Style pour les liens */
-a {
-    color: #1a73e8 !important;
-    text-decoration: none !important;
+/* Masquage des éléments de tracking */
+.ad-container,
+.tracking-pixel,
+.share-buttons {
+    display: none !important;
 }
 
-/* Style pour les boutons */
-button, ytd-button-renderer {
-    background-color: #f1f3f4 !important;
-    border: 1px solid #dadce0 !important;
+/* Style pour les boutons de lecture */
+.ytp-play-button {
+    background-color: #ff0000 !important;
+    border-radius: 50% !important;
+}
+
+/* Masquage des suggestions et recommandations */
+.ytd-rich-grid-renderer,
+.ytd-rich-item-renderer,
+.ytd-reel-shelf-renderer {
+    display: none !important;
+}
+
+/* Style pour les pages de résultats de recherche */
+.gb_7a,
+#searchform,
+#result-stats {
+    display: none !important;
+}
+
+/* Media queries pour différents appareils */
+@media (max-width: 768px) {
+    .ytd-video-primary-info-renderer {
+        width: 100% !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .ytd-watch-flexy {
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+    }
 }
