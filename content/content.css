@@ -1,0 +1,38 @@
+/* Fichier CSS séparé pour les styles cosmétiques */
+/* Ce fichier est optionnel car les styles sont déjà injectés par content.js */
+/* Il est fourni pour permettre une personnalisation externe si nécessaire */
+
+/* Masquage des éléments YouTube non essentiels */
+#related, #comments, #secondary-info, #top-level-buttons-computed,
+ytd-comment-renderer, ytd-reel-player-renderer, ytd-guide-renderer,
+tp-yt-paper-tab, ytd-thumbnail, ytd-rich-item-renderer,
+ytd-video-primary-info-renderer #top-level-buttons-computed,
+ytd-video-secondary-info-renderer #description,
+ytd-video-secondary-info-renderer #subscribe-button,
+ytd-video-renderer:not(#player),
+ytd-rich-section-renderer, ytd-item-section-renderer,
+ytd-playlist-panel-renderer, ytd-feed-filter-chip-bar-renderer,
+ytd-notification-topbar-button-renderer, ytd-topbar-menu-button-renderer,
+ytd-masthead, ytd-rich-grid-renderer, ytd-rich-grid-media,
+ytd-video-meta-block, ytd-playlist-video-list-renderer,
+ytd-playlist-header-renderer, ytd-video-owner-renderer {
+    display: none !important;
+}
+
+/* Style personnalisé pour le fond */
+body {
+    background-color: #f5f5f5 !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+}
+
+/* Style pour les liens */
+a {
+    color: #1a73e8 !important;
+    text-decoration: none !important;
+}
+
+/* Style pour les boutons */
+button, ytd-button-renderer {
+    background-color: #f1f3f4 !important;
+    border: 1px solid #dadce0 !important;
+}
