@@ -17,9 +17,7 @@ const config = {
         selectors: [
             // YouTube
             '.ytd-ad-container, .video-ads, .ad-showing',
-            '#secondary, #related, .ytd-watch-next-secondary-results-renderer',
-            '#comments',
-            '[data-ad-id], [data-yt3-video-id]',
+                        '[data-ad-id]',
             '.yt-social-share-buttons',
             '.ytd-reel-shelf-renderer, .ytd-rich-item-renderer',
             // Éléments de tracking généraux
@@ -100,7 +98,6 @@ function applyCosmeticFilters() {
         .ytd-watch-next-secondary-results-renderer,
         #comments,
         [data-ad-id],
-        [data-yt3-video-id],
         .yt-social-share-buttons,
         .ytd-reel-shelf-renderer,
         .ytd-rich-item-renderer,
@@ -116,7 +113,7 @@ function applyCosmeticFilters() {
             background-color: #000000 !important;
         }
     `;
-    document.head.appendChild(styleElement);
+    (document.head || document.documentElement).appendChild(styleElement);
 }
 
 /**
