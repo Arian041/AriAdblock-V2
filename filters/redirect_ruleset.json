@@ -1,53 +1,50 @@
-{
-  "version": 1,
-  "rules": [
-    {
-      "id": 101,
-      "priority": 1,
-      "action": {
-        "type": "redirect",
-        "redirect": {
-          "url": "https://www.example.org/"
-        }
-      },
-      "condition": {
-        "urlFilter": "*://*.olddomain.com/*",
-        "resourceTypes": [
-          "main_frame"
-        ]
+[
+  {
+    "id": 101,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "url": "https://www.example.org/"
       }
     },
-    {
-      "id": 102,
-      "priority": 2,
-      "action": {
-        "type": "redirect",
-        "redirect": {
-          "url": "https://www.example.org/new-page"
-        }
-      },
-      "condition": {
-        "urlFilter": "*://*.olddomain.com/old-page",
-        "resourceTypes": [
-          "main_frame"
-        ]
-      }
-    },
-    {
-      "id": 103,
-      "priority": 3,
-      "action": {
-        "type": "redirect",
-        "redirect": {
-          "url": "https://www.secure-site.com/login"
-        }
-      },
-      "condition": {
-        "urlFilter": "*://*.insecure-site.com/login*",
-        "resourceTypes": [
-          "main_frame"
-        ]
-      }
+    "condition": {
+      "urlFilter": "*://*.olddomain.com/*",
+      "resourceTypes": [
+        "main_frame"
+      ]
     }
-  ]
-}
+  },
+  {
+    "id": 102,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "url": "https://www.example.org/new-page"
+      }
+    },
+    "condition": {
+      "urlFilter": "*://*.olddomain.com/old-page",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 103,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "url": "https://www.secure-site.com/login"
+      }
+    },
+    "condition": {
+      "urlFilter": "*://*.insecure-site.com/login*",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]
