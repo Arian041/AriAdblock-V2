@@ -1,14 +1,18 @@
 {
   "manifest_version": 3,
-  "name": "Anti-Tracking Extension",
+  "name": "AriAdblock V2 — Bloque pubs, YouTube & cookies",
   "version": "1.0.0",
-  "description": "Extension anti-tracking avec règles DNR et anti-détection",
+  "description": "Extension MV3 qui bloque les publicités, les pubs YouTube et les bannières cookies.",
   "default_locale": "fr",
   "permissions": [
     "declarativeNetRequest",
     "declarativeNetRequestWithHostAccess",
     "storage",
-    "alarms"
+    "alarms",
+    "tabs",
+    "scripting",
+    "webNavigation",
+    "activeTab"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -18,7 +22,7 @@
     "type": "module"
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -32,5 +36,48 @@
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"
-  }
+  },
+  "short_name": "AriAdblockV2",
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "lib/filters.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads_ruleset",
+        "enabled": true,
+        "path": "filters/ruleset.json"
+      },
+      {
+        "id": "redirect_ruleset",
+        "enabled": true,
+        "path": "filters/redirect_ruleset.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/page-hook.js",
+        "lib/filters.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
 }
