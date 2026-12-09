@@ -1,0 +1,222 @@
+:root {
+    --primary-color: #4a6baf;
+    --secondary-color: #f8f9fa;
+    --accent-color: #ff6b6b;
+    --success-color: #51cf66;
+    --text-color: #333;
+    --light-gray: #e9ecef;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 600px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    padding: 20px;
+}
+
+.options-container {
+    padding: 16px;
+}
+
+.options-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.options-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.version {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.options-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.tab-button {
+    padding: 10px 16px;
+    background-color: var(--light-gray);
+    border: none;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.tab-button.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    padding: 16px;
+    border: 1px solid var(--light-gray);
+    border-radius: 0 0 var(--border-radius) var(--border-radius);
+    background-color: white;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.stats-section, .whitelist-section, .filters-section {
+    margin-bottom: 20px;
+}
+
+.stats-section h2, .whitelist-section h2, .filters-section h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: var(--text-color);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    background-color: white;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.stats-actions {
+    text-align: right;
+}
+
+.stats-actions button {
+    padding: 8px 16px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.stats-actions button:hover {
+    background-color: #e55a5a;
+}
+
+.whitelist-controls, .filter-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.whitelist-controls input, .filter-controls input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--border-radius);
+    font-size: 14px;
+}
+
+.whitelist-controls button, .filter-controls button {
+    padding: 8px 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.whitelist-controls button:hover, .filter-controls button:hover {
+    background-color: #3a5a9f;
+}
+
+.whitelist-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.whitelist-actions button {
+    padding: 8px 16px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.whitelist-actions button:hover {
+    background-color: #40a945;
+}
+
+.whitelist-list, .filters-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: 8px;
+    background-color: white;
+}
+
+.filter-item, .whitelist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.filter-item:last-child, .whitelist-item:last-child {
+    border-bottom: none;
+}
+
+.filter-pattern, .whitelist-url {
+    font-size: 13px;
+    color: var(--text-color);
+    flex: 1;
+    margin-right: 8px;
+}
+
+.remove-filter, .remove-whitelist {
+    background: none;
+    border: none;
+    color: var(--accent-color);
+    cursor: pointer;
+    font-size: 16px;
+}
