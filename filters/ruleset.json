@@ -1,90 +1,87 @@
-{
-  "version": 1,
-  "rules": [
-    {
-      "id": 1,
-      "priority": 1,
-      "action": {
-        "type": "block"
-      },
-      "condition": {
-        "urlFilter": "*://*.example.com/*",
-        "resourceTypes": [
-          "main_frame",
-          "sub_frame",
-          "stylesheet",
-          "script",
-          "image",
-          "object",
-          "xmlhttprequest",
-          "other"
-        ]
-      }
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
     },
-    {
-      "id": 2,
-      "priority": 2,
-      "action": {
-        "type": "block"
-      },
-      "condition": {
-        "urlFilter": "*://*.tracker.com/*",
-        "resourceTypes": [
-          "main_frame",
-          "sub_frame",
-          "script",
-          "xmlhttprequest"
-        ]
-      }
-    },
-    {
-      "id": 3,
-      "priority": 3,
-      "action": {
-        "type": "block"
-      },
-      "condition": {
-        "urlFilter": "*://*.adservice.com/*",
-        "resourceTypes": [
-          "image",
-          "script",
-          "xmlhttprequest"
-        ]
-      }
-    },
-    {
-      "id": 4,
-      "priority": 4,
-      "action": {
-        "type": "allow"
-      },
-      "condition": {
-        "urlFilter": "*://*.google.com/*",
-        "resourceTypes": [
-          "main_frame",
-          "sub_frame"
-        ]
-      }
-    },
-    {
-      "id": 5,
-      "priority": 5,
-      "action": {
-        "type": "modifyHeaders",
-        "requestHeaders": [
-          {
-            "header": "referer",
-            "operation": "set",
-            "value": "https://www.example.com/"
-          }
-        ]
-      },
-      "condition": {
-        "urlFilter": "*://*.analytics.com/*",
-        "resourceTypes": [
-          "xmlhttprequest"
-        ]
-      }
+    "condition": {
+      "urlFilter": "*://*.example.com/*",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "stylesheet",
+        "script",
+        "image",
+        "object",
+        "xmlhttprequest",
+        "other"
+      ]
     }
-  ]
-}
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*://*.tracker.com/*",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "urlFilter": "*://*.adservice.com/*",
+      "resourceTypes": [
+        "image",
+        "script",
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 4,
+    "action": {
+      "type": "allow"
+    },
+    "condition": {
+      "urlFilter": "*://*.google.com/*",
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 5,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.example.com/"
+        }
+      ]
+    },
+    "condition": {
+      "urlFilter": "*://*.analytics.com/*",
+      "resourceTypes": [
+        "xmlhttprequest"
+      ]
+    }
+  }
+]
