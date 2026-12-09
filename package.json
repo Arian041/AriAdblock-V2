@@ -1,0 +1,12 @@
+{
+  "name": "ariadblock-v2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/sandbox.mjs && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}
