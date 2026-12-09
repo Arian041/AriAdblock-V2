@@ -1,274 +1,95 @@
 {
-  "appName": {
-    "message": "Mon Application",
-    "description": "Nom de l'application"
+  "extensionName": {
+    "message": "Mon Extension"
   },
-  "welcome": {
-    "message": "Bienvenue !",
-    "description": "Message de bienvenue"
+  "description": {
+    "message": "Une extension puissante pour améliorer votre productivité."
   },
-  "greeting": {
-    "message": "Bonjour, {name} !",
-    "description": "Message de salutation personnalisé",
-    "placeholders": {
-      "name": {
-        "content": "$1",
-        "example": "Alice"
-      }
-    }
+  "welcomeMessage": {
+    "message": "Bienvenue !"
   },
-  "error": {
-    "message": "Une erreur est survenue.",
-    "description": "Message d'erreur générique"
+  "errorTitle": {
+    "message": "Erreur"
   },
-  "errorNotFound": {
-    "message": "Ressource introuvable.",
-    "description": "Message d'erreur pour ressource non trouvée"
+  "errorMessage": {
+    "message": "Une erreur est survenue. Veuillez réessayer."
   },
-  "button": {
-    "message": "Valider",
-    "description": "Texte du bouton de validation"
-  },
-  "buttonCancel": {
-    "message": "Annuler",
-    "description": "Texte du bouton d'annulation"
+  "successMessage": {
+    "message": "Opération réussie !"
   },
   "loading": {
-    "message": "Chargement en cours...",
-    "description": "Message affiché pendant le chargement"
-  },
-  "success": {
-    "message": "Opération réussie !",
-    "description": "Message de succès"
-  },
-  "confirmation": {
-    "message": "Êtes-vous sûr ?",
-    "description": "Message de confirmation"
-  },
-  "yes": {
-    "message": "Oui",
-    "description": "Réponse affirmative"
-  },
-  "no": {
-    "message": "Non",
-    "description": "Réponse négative"
-  },
-  "close": {
-    "message": "Fermer",
-    "description": "Texte pour fermer une fenêtre/modale"
+    "message": "Chargement en cours..."
   },
   "settings": {
-    "message": "Paramètres",
-    "description": "Titre de la section paramètres"
-  },
-  "profile": {
-    "message": "Profil",
-    "description": "Titre de la section profil"
-  },
-  "dashboard": {
-    "message": "Tableau de bord",
-    "description": "Titre du tableau de bord"
-  },
-  "notifications": {
-    "message": "Notifications",
-    "description": "Titre de la section notifications"
-  },
-  "logout": {
-    "message": "Déconnexion",
-    "description": "Texte pour se déconnecter"
-  },
-  "login": {
-    "message": "Connexion",
-    "description": "Texte pour se connecter"
-  },
-  "username": {
-    "message": "Nom d'utilisateur",
-    "description": "Label pour le champ nom d'utilisateur"
-  },
-  "password": {
-    "message": "Mot de passe",
-    "description": "Label pour le champ mot de passe"
-  },
-  "email": {
-    "message": "Adresse e-mail",
-    "description": "Label pour le champ e-mail"
+    "message": "Paramètres"
   },
   "save": {
-    "message": "Enregistrer",
-    "description": "Texte pour enregistrer des modifications"
+    "message": "Enregistrer"
   },
-  "edit": {
-    "message": "Modifier",
-    "description": "Texte pour modifier un élément"
+  "cancel": {
+    "message": "Annuler"
   },
-  "delete": {
-    "message": "Supprimer",
-    "description": "Texte pour supprimer un élément"
+  "confirm": {
+    "message": "Confirmer"
   },
-  "create": {
-    "message": "Créer",
-    "description": "Texte pour créer un nouvel élément"
+  "close": {
+    "message": "Fermer"
   },
-  "search": {
-    "message": "Rechercher...",
-    "description": "Placeholder pour un champ de recherche"
+  "yes": {
+    "message": "Oui"
   },
-  "filter": {
-    "message": "Filtrer",
-    "description": "Texte pour appliquer un filtre"
+  "no": {
+    "message": "Non"
   },
-  "sort": {
-    "message": "Trier",
-    "description": "Texte pour trier des éléments"
+  "enabled": {
+    "message": "Activé"
   },
-  "previous": {
-    "message": "Précédent",
-    "description": "Texte pour revenir à l'élément précédent"
+  "disabled": {
+    "message": "Désactivé"
   },
-  "next": {
-    "message": "Suivant",
-    "description": "Texte pour passer à l'élément suivant"
+  "toggleOn": {
+    "message": "Activer"
   },
-  "pageXOfY": {
-    "message": "Page {current} sur {total}",
-    "description": "Pagination : page actuelle sur le total",
-    "placeholders": {
-      "current": {
-        "content": "$1",
-        "example": "1"
-      },
-      "total": {
-        "content": "$2",
-        "example": "10"
-      }
-    }
-  },
-  "itemsPerPage": {
-    "message": "{count} éléments par page",
-    "description": "Nombre d'éléments affichés par page",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "20"
-      }
-    }
-  },
-  "noData": {
-    "message": "Aucune donnée disponible.",
-    "description": "Message affiché lorsqu'il n'y a pas de données"
-  },
-  "dataUpdated": {
-    "message": "Données mises à jour avec succès.",
-    "description": "Message de confirmation de mise à jour des données"
-  },
-  "dataSaved": {
-    "message": "Données enregistrées.",
-    "description": "Message de confirmation d'enregistrement des données"
-  },
-  "dataDeleted": {
-    "message": "Données supprimées.",
-    "description": "Message de confirmation de suppression des données"
-  },
-  "dataCreated": {
-    "message": "Données créées.",
-    "description": "Message de confirmation de création des données"
-  },
-  "invalidInput": {
-    "message": "Entrée invalide.",
-    "description": "Message d'erreur pour entrée invalide"
-  },
-  "requiredField": {
-    "message": "Ce champ est obligatoire.",
-    "description": "Message d'erreur pour champ obligatoire non rempli"
-  },
-  "emailInvalid": {
-    "message": "Adresse e-mail invalide.",
-    "description": "Message d'erreur pour e-mail invalide"
-  },
-  "passwordTooShort": {
-    "message": "Le mot de passe doit contenir au moins 8 caractères.",
-    "description": "Message d'erreur pour mot de passe trop court"
-  },
-  "passwordRequirements": {
-    "message": "Le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule, un chiffre et un caractère spécial.",
-    "description": "Message d'erreur pour mot de passe ne respectant pas les exigences"
-  },
-  "accountCreated": {
-    "message": "Compte créé avec succès !",
-    "description": "Message de confirmation de création de compte"
-  },
-  "accountExists": {
-    "message": "Un compte avec cette adresse e-mail existe déjà.",
-    "description": "Message d'erreur pour compte existant"
-  },
-  "loginSuccess": {
-    "message": "Connexion réussie !",
-    "description": "Message de confirmation de connexion"
-  },
-  "loginFailed": {
-    "message": "Identifiants invalides.",
-    "description": "Message d'erreur pour échec de connexion"
-  },
-  "logoutSuccess": {
-    "message": "Déconnexion réussie.",
-    "description": "Message de confirmation de déconnexion"
-  },
-  "sessionExpired": {
-    "message": "Votre session a expiré. Veuillez vous reconnecter.",
-    "description": "Message d'erreur pour session expirée"
-  },
-  "theme": {
-    "message": "Thème",
-    "description": "Label pour le sélecteur de thème"
-  },
-  "language": {
-    "message": "Langue",
-    "description": "Label pour le sélecteur de langue"
-  },
-  "darkMode": {
-    "message": "Mode sombre",
-    "description": "Label pour activer le mode sombre"
-  },
-  "lightMode": {
-    "message": "Mode clair",
-    "description": "Label pour activer le mode clair"
-  },
-  "systemDefault": {
-    "message": "Par défaut du système",
-    "description": "Label pour utiliser le thème du système"
-  },
-  "help": {
-    "message": "Aide",
-    "description": "Texte pour accéder à l'aide"
-  },
-  "documentation": {
-    "message": "Documentation",
-    "description": "Texte pour accéder à la documentation"
-  },
-  "support": {
-    "message": "Support",
-    "description": "Texte pour accéder au support"
-  },
-  "contact": {
-    "message": "Contact",
-    "description": "Texte pour accéder aux informations de contact"
-  },
-  "privacyPolicy": {
-    "message": "Politique de confidentialité",
-    "description": "Texte pour accéder à la politique de confidentialité"
-  },
-  "termsOfService": {
-    "message": "Conditions d'utilisation",
-    "description": "Texte pour accéder aux conditions d'utilisation"
+  "toggleOff": {
+    "message": "Désactiver"
   },
   "version": {
-    "message": "Version {version}",
-    "description": "Affichage de la version de l'application",
-    "placeholders": {
-      "version": {
-        "content": "$1",
-        "example": "1.0.0"
-      }
-    }
+    "message": "Version"
+  },
+  "updateAvailable": {
+    "message": "Mise à jour disponible"
+  },
+  "updateNow": {
+    "message": "Mettre à jour maintenant"
+  },
+  "updateLater": {
+    "message": "Plus tard"
+  },
+  "feature1": {
+    "message": "Fonctionnalité 1"
+  },
+  "feature2": {
+    "message": "Fonctionnalité 2"
+  },
+  "feature3": {
+    "message": "Fonctionnalité 3"
+  },
+  "privacyPolicy": {
+    "message": "Politique de confidentialité"
+  },
+  "termsOfService": {
+    "message": "Conditions d'utilisation"
+  },
+  "help": {
+    "message": "Aide"
+  },
+  "contact": {
+    "message": "Contact"
+  },
+  "reportIssue": {
+    "message": "Signaler un problème"
+  },
+  "feedback": {
+    "message": "Donner un avis"
   }
 }
