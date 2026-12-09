@@ -73,7 +73,8 @@
     {
       "resources": [
         "lib/page-hook.js",
-        "lib/filters.js"
+        "lib/filters.js",
+        "inject/*.js"
       ],
       "matches": [
         "<all_urls>"
