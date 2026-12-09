@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Control Panel</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="popup-container">
+        <header class="popup-header">
+            <h1>Extension Control</h1>
+            <div class="version">v1.0.0</div>
+        </header>
+
+        <div class="popup-section">
+            <h2>Quick Toggle</h2>
+            <div class="toggle-group">
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox" id="toggleMainFeature" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Enable Main Feature</span>
+                </div>
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox" id="toggleNotifications">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Enable Notifications</span>
+                </div>
+                <div class="toggle-item">
+                    <label class="switch">
+                        <input type="checkbox" id="toggleTracking">
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Enable Tracking</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="popup-section">
+            <h2>Quick Stats</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stats-blocked">0</div>
+                    <div class="stat-label">Blocked Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stats-allowed">0</div>
+                    <div class="stat-label">Allowed Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stats-total">0</div>
+                    <div class="stat-label">Total Requests</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="popup-section">
+            <h2>Quick Whitelist</h2>
+            <div class="whitelist-controls">
+                <input type="text" id="whitelist-input" placeholder="Enter URL to whitelist">
+                <button id="whitelist-add">Add</button>
+            </div>
+            <div class="whitelist-list" id="whitelist-list">
+                <!-- Whitelisted URLs will appear here -->
+            </div>
+        </div>
+
+        <footer class="popup-footer">
+            <button id="open-options">Open Options</button>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
