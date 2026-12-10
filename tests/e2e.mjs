@@ -1,5 +1,6 @@
 // Test e2e : lance Chrome for Testing en headless avec l'extension chargée,
-// ouvre une fixture HTTP (simulation YouTube) et vérifie le DOM résultant.
+// ouvre des fixtures HTTP (simulations YouTube / consentement) et vérifie
+// le comportement RÉEL du content script via des résultats auto-reportés dans le DOM.
 // Exit 0 = OK, 1 = échec (bloque le push).
 // Usage: node tests/e2e.mjs [chemin-extension]
 import { spawn } from 'child_process';
@@ -10,9 +11,8 @@ import http from 'http';
 import os from 'os';
 
 const EXT_DIR = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
-const FIXTURE = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'youtube-like.html');
+const FIXDIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures');
 
-// trouver un chrome capable de charger des extensions (Chrome for Testing / Chromium / Edge)
 const candidates = [
   process.env.CHROME_FOR_TESTING,
   process.env.CHROME_PATH,
@@ -36,54 +36,86 @@ const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ' — ' + detail : ''}`);
 };
 
-// serveur HTTP pour la fixture (les content scripts ne tournent pas sur file://)
 const server = http.createServer((req, res) => {
-  if (req.url === '/fixture') {
+  const name = decodeURIComponent((req.url || '/').split('?')[0].replace(/^\//, '')) || 'yt-noad.html';
+  const file = path.join(FIXDIR, name);
+  if (fs.existsSync(file)) {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.end(fs.readFileSync(FIXTURE));
-  } else { res.statusCode = 404; res.end(); }
+    res.end(fs.readFileSync(file));
+  } else { res.statusCode = 404; res.end('nf'); }
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
 const PORT = server.address().port;
+
+async function dumpDom(urlPath) {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cft-e2e-'));
+  return new Promise((resolve, reject) => {
+    const p = spawn(exe, [
+      '--headless=new', '--no-sandbox', '--disable-gpu',
+      `--user-data-dir=${profile}`,
+      `--load-extension=${EXT_DIR}`,
+      '--virtual-time-budget=9000',
+      '--dump-dom', `http://127.0.0.1:${PORT}${urlPath}`,
+    ], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    p.stdout.on('data', d => { out += d; });
+    p.stderr.on('data', () => {});
+    const killer = setTimeout(() => { p.kill('SIGKILL'); resolve(out); }, 60000);
+    p.on('close', () => { clearTimeout(killer); resolve(out); });
+    p.on('error', reject);
+  });
+}
+
+function extractResults(dom) {
+  const m = dom.match(/<pre id="results">([^<]*)<\/pre>/);
+  if (!m || m[1] === 'PENDING') return null;
+  try { return JSON.parse(m[1]); } catch { return null; }
+}
 
 try {
   if (!exe) throw new Error('Chrome for Testing introuvable (CHROME_FOR_TESTING ou ../cft/chrome-win64/chrome.exe)');
   check('navigateur de test trouvé', true, exe);
 
   const manifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, 'manifest.json'), 'utf8'));
-  check('default_popup existe', fs.existsSync(path.join(EXT_DIR, manifest.action.default_popup)), manifest.action.default_popup);
+  check('default_popup existe', !!manifest.action?.default_popup && fs.existsSync(path.join(EXT_DIR, manifest.action.default_popup)), manifest.action?.default_popup);
   check('default_locale déclaré', !!manifest.default_locale, manifest.default_locale || 'absent');
+  check('permission cookies présente', (manifest.permissions || []).includes('cookies'));
   for (const rr of manifest.declarative_net_request?.rule_resources || []) {
     const data = JSON.parse(fs.readFileSync(path.join(EXT_DIR, rr.path), 'utf8'));
-    check(`ruleset ${rr.id} est une liste`, Array.isArray(data), rr.path);
+    check(`ruleset ${rr.id} est une liste non vide`, Array.isArray(data) && data.length > 0, `${rr.path} (${data.length} règles)`);
   }
 
-  // lancer Chrome headless avec l'extension, dump le DOM de la fixture
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'cft-e2e-'));
-  const dom = await new Promise((resolve, reject) => {
-    const p = spawn(exe, [
-      '--headless=new', '--no-sandbox', '--disable-gpu',
-      `--user-data-dir=${profile}`,
-      `--load-extension=${EXT_DIR}`,
-      '--virtual-time-budget=8000',
-      '--dump-dom', `http://127.0.0.1:${PORT}/fixture`,
-    ], { stdio: ['ignore', 'pipe', 'pipe'] });
-    let out = '';
-    p.stdout.on('data', d => { out += d; });
-    p.stderr.on('data', () => {});
-    const killer = setTimeout(() => { p.kill('SIGKILL'); resolve(out); }, 45000);
-    p.on('close', () => { clearTimeout(killer); resolve(out); });
-    p.on('error', reject);
-  });
+  // ── Scénario 1 : YouTube SANS pub → la vidéo ne doit PAS boucler ──
+  const domNoAd = await dumpDom('/yt-noad.html?yt-test=1');
+  const r1 = extractResults(domNoAd);
+  check('content script actif (style injecté)', domNoAd.includes('display: none'), `${(domNoAd.match(/display: none/g) || []).length} règles CSS`);
+  check('résultats fixture no-ad lus', !!r1, r1 ? JSON.stringify(r1) : 'PENDING/absent');
+  if (r1) {
+    check('RÉGRESSION: vidéo normale NON skippée (pas de boucle)', r1.currentTime === 5, `currentTime=${r1.currentTime} (attendu 5)`);
+    check('son non coupé hors pub', r1.muted === false, `muted=${r1.muted}`);
+    check('conteneur pub masqué', r1.adHidden === true);
+    check('module pub (.ytp-ad-module) masqué', r1.adModuleHidden === true);
+  }
 
-  console.log('DOM size:', dom.length);
-  // 1. le content script a injecté son style (ads masquées)
-  check('content script actif (style injecté)', dom.includes('display: none'), `${(dom.match(/display: none/g) || []).length} règles CSS`);
-  // 2. la vidéo n'est pas masquée (pas de faux positif)
-  const videoOk = /<ytd-player[^>]*>/.test(dom) && !/ytd-player[^>]*style="[^"]*display:\s*none/.test(dom);
-  check('vidéo non masquée (pas de faux positif)', videoOk);
-  // 3. conteneur ad masqué
-  check('conteneur pub masqué', /ytd-ad-container[\s\S]{0,200}?display:\s*none|ytd-ad-container[^>]*style="[^"]*display:\s*none/.test(dom) || dom.includes('.ytd-ad-container') && dom.includes('display: none'));
+  // ── Scénario 2 : YouTube AVEC pub → la pub doit être skippée ──
+  const domAd = await dumpDom('/yt-ad.html?yt-test=1');
+  const r2 = extractResults(domAd);
+  check('résultats fixture ad lus', !!r2, r2 ? JSON.stringify(r2) : 'PENDING/absent');
+  if (r2) {
+    check('pub vidéo skippée (marqueur posé)', r2.skipped === true, JSON.stringify(r2));
+    check('son coupé pendant la pub', r2.muted === true, `muted=${r2.muted}`);
+  }
+
+  // ── Scénario 3 : consentement cookies + garde anti-redirect ──
+  const domC = await dumpDom('/consent.html');
+  const r3 = extractResults(domC);
+  check('résultats fixture consent lus', !!r3, r3 ? JSON.stringify(r3) : 'PENDING/absent');
+  if (r3) {
+    check('bannière cookies masquée', r3.bannerHidden === true);
+    check('bannière GDPR masquée', r3.gdprHidden === true);
+    check('bouton "Tout accepter" cliqué automatiquement', r3.acceptClicked === true);
+    check('garde anti-redirect (window.open) active', r3.openBlocked === 'BLOCKED', r3.openBlocked);
+  }
 } catch (e) {
   check('exécution navigateur', false, String(e.message).slice(0, 150));
 } finally {
