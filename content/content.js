@@ -592,23 +592,24 @@
     } catch (e) { return null; }
   }
 
-  async function loadSponsorSegments(videoId) {
+  function loadSponsorSegments(videoId) {
     if (!videoId || sponsorVideoId === videoId) return;
     sponsorVideoId = videoId;
     sponsorSegments = [];
     sponsorSkipped = new Set();
     try {
-      const cats = SPONSOR_CATEGORIES.join(',');
-      const resp = await fetch(`${SPONSORBLOCK_API}?videoID=${encodeURIComponent(videoId)}&categories=${encodeURIComponent(cats)}`);
-      if (!resp.ok) return;
-      const data = await resp.json();
-      if (Array.isArray(data)) {
-        sponsorSegments = data
-          .map(d => d.segment)
-          .filter(s => Array.isArray(s) && s.length === 2 && s[1] > s[0]);
-        log(`SponsorBlock: ${sponsorSegments.length} segment(s) pour ${videoId}`);
-      }
-    } catch (e) { /* réseau indisponible = pas de skip */ }
+      // Le CSP de YouTube bloque les fetch des content scripts :
+      // la requête passe par le service worker (background), non soumis au CSP page.
+      chrome.runtime.sendMessage({ type: 'GET_SPONSOR_SEGMENTS', videoId: videoId }, (resp) => {
+        void chrome.runtime.lastError;
+        try {
+          if (resp && resp.success && Array.isArray(resp.segments)) {
+            sponsorSegments = resp.segments.filter(s => Array.isArray(s) && s.length === 2 && s[1] > s[0]);
+            log(`SponsorBlock: ${sponsorSegments.length} segment(s) pour ${videoId}`);
+          }
+        } catch (e) { /* noop */ }
+      });
+    } catch (e) { /* extension rechargée = pas de skip */ }
   }
 
   function applySponsorBlock() {
