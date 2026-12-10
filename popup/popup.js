@@ -174,7 +174,7 @@
   }
 
   function onReport() {
-    const base = 'https://github.com/example/adblock/issues/new';
+    const base = 'https://github.com/Arian041/AriAdblock-V2/issues/new';
     const url = currentHost ? base + '?title=' + encodeURIComponent('Problème sur ' + currentHost) : base;
     try {
       chrome.tabs.create({ url: url });
