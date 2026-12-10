@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>YT fixture — PAS de pub (régression boucle infinie)</title></head>
+<body>
+  <!-- Lecteur SANS la classe ad-showing : la vidéo ne doit JAMAIS être skippée -->
+  <div class="html5-video-player" id="player">
+    <video id="video" class="html5-main-video"></video>
+  </div>
+  <!-- Module pub présent dans le DOM (masqué en CSS) : ne doit PAS déclencher de skip -->
+  <div class="ytp-ad-module" id="admodule"></div>
+  <div class="ytd-ad-container" id="ad"><span>Publicité</span></div>
+  <div id="comments">Commentaires</div>
+  <pre id="results">PENDING</pre>
+  <script>
+    // durée fictive pour pouvoir détecter un éventuel currentTime forcé
+    const v = document.getElementById('video');
+    Object.defineProperty(v, 'duration', { value: 100, configurable: true });
+    v.currentTime = 5; // position de lecture normale
+    setTimeout(() => {
+      document.getElementById('results').textContent = JSON.stringify({
+        currentTime: v.currentTime,
+        muted: v.muted,
+        adHidden: getComputedStyle(document.getElementById('ad')).display === 'none',
+        adModuleHidden: getComputedStyle(document.getElementById('admodule')).display === 'none'
+      });
+    }, 4000);
+  </script>
+</body>
+</html>
