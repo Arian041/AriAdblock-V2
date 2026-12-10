@@ -80,10 +80,27 @@ try {
   check('default_popup existe', !!manifest.action?.default_popup && fs.existsSync(path.join(EXT_DIR, manifest.action.default_popup)), manifest.action?.default_popup);
   check('default_locale déclaré', !!manifest.default_locale, manifest.default_locale || 'absent');
   check('permission cookies présente', (manifest.permissions || []).includes('cookies'));
+  const VALID_RT = new Set(['main_frame','sub_frame','stylesheet','script','image','font','object','xmlhttprequest','ping','csp_report','media','websocket','webtransport','other']);
   for (const rr of manifest.declarative_net_request?.rule_resources || []) {
     const data = JSON.parse(fs.readFileSync(path.join(EXT_DIR, rr.path), 'utf8'));
     check(`ruleset ${rr.id} est une liste non vide`, Array.isArray(data) && data.length > 0, `${rr.path} (${data.length} règles)`);
+    // RÉGRESSION : un resourceType invalide fait rejeter TOUT le ruleset par Chrome
+    const badRt = [];
+    const ids = new Set();
+    let dupId = false;
+    for (const rule of data) {
+      for (const t of rule.condition?.resourceTypes || []) if (!VALID_RT.has(t)) badRt.push(`${rule.id}:${t}`);
+      if (ids.has(rule.id)) dupId = true; else ids.add(rule.id);
+    }
+    check(`ruleset ${rr.id} : resourceTypes valides`, badRt.length === 0, badRt.join(',') || 'ok');
+    check(`ruleset ${rr.id} : ids uniques`, !dupId);
   }
+  check('options_ui déclaré (bouton Options fonctionnel)', !!manifest.options_ui?.page && fs.existsSync(path.join(EXT_DIR, manifest.options_ui.page)), manifest.options_ui?.page || 'absent');
+  const popupJs = fs.readFileSync(path.join(EXT_DIR, 'popup/popup.js'), 'utf8');
+  check('lien "Signaler un problème" vers le bon repo', popupJs.includes('github.com/Arian041/AriAdblock-V2/issues'), 'Arian041/AriAdblock-V2');
+  const bgJs = fs.readFileSync(path.join(EXT_DIR, 'background.js'), 'utf8');
+  check('handler SponsorBlock dans le background', bgJs.includes('GET_SPONSOR_SEGMENTS') && bgJs.includes('sponsor.ajay.app'));
+  check('handler cookies dans le background', bgJs.includes('CLEAN_TRACKING_COOKIES'));
 
   // ── Scénario 1 : YouTube SANS pub → la vidéo ne doit PAS boucler ──
   const domNoAd = await dumpDom('/yt-noad.html?yt-test=1');
