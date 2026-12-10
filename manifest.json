@@ -1,18 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "AriAdblock V2 — Bloque pubs, YouTube & cookies",
+  "name": "AriAdBlock NG",
   "version": "1.0.0",
-  "description": "Extension MV3 qui bloque les publicités, les pubs YouTube et les bannières cookies.",
-  "default_locale": "fr",
+  "description": "Bloqueur de publicités nouvelle génération - rapide, léger et indétectable. Architecture MV3 avec DNR.",
   "permissions": [
+    "storage",
     "declarativeNetRequest",
     "declarativeNetRequestWithHostAccess",
-    "storage",
-    "alarms",
-    "tabs",
     "scripting",
-    "webNavigation",
-    "activeTab"
+    "tabs"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -21,64 +17,18 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "action": {
-    "default_popup": "popup/popup.html",
-    "default_icon": {
-      "16": "icons/icon16.png",
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
-    }
-  },
-  "icons": {
-    "16": "icons/icon16.png",
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
-  },
-  "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
-  },
-  "short_name": "AriAdblockV2",
-  "options_page": "options/options.html",
-  "content_scripts": [
-    {
-      "matches": [
-        "<all_urls>"
-      ],
-      "js": [
-        "lib/filters.js",
-        "content/content.js"
-      ],
-      "css": [
-        "content/content.css"
-      ],
-      "run_at": "document_start",
-      "all_frames": true
-    }
-  ],
-  "declarative_net_request": {
-    "rule_resources": [
-      {
-        "id": "ads_ruleset",
-        "enabled": true,
-        "path": "filters/ruleset.json"
-      },
-      {
-        "id": "redirect_ruleset",
-        "enabled": true,
-        "path": "filters/redirect_ruleset.json"
-      }
-    ]
-  },
   "web_accessible_resources": [
     {
       "resources": [
-        "lib/page-hook.js",
-        "lib/filters.js",
-        "inject/*.js"
+        "lib/page-hook.js"
       ],
       "matches": [
         "<all_urls>"
       ]
     }
-  ]
+  ],
+  "action": {
+    "default_title": "AriAdBlock NG"
+  },
+  "default_locale": "fr"
 }
