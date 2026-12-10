@@ -1,95 +1,202 @@
 {
   "extensionName": {
-    "message": "Mon Extension"
+    "message": "AriAdBlock",
+    "description": "Nom de l'extension affiché dans le navigateur et le Chrome Web Store"
   },
-  "description": {
-    "message": "Une extension puissante pour améliorer votre productivité."
+  "extensionDescription": {
+    "message": "Bloqueur de publicités rapide et léger pour Chrome (MV3). Bloque les pubs, trackers et pop-ups sans ralentir votre navigation.",
+    "description": "Description courte affichée dans la liste des extensions"
   },
-  "welcomeMessage": {
-    "message": "Bienvenue !"
+  "popupTitle": {
+    "message": "AriAdBlock",
+    "description": "Titre affiché en haut du popup"
   },
-  "errorTitle": {
-    "message": "Erreur"
+  "popupStatusActive": {
+    "message": "Protection active",
+    "description": "Indicateur quand le bloqueur est activé"
   },
-  "errorMessage": {
-    "message": "Une erreur est survenue. Veuillez réessayer."
+  "popupStatusInactive": {
+    "message": "Protection désactivée",
+    "description": "Indicateur quand le bloqueur est désactivé"
   },
-  "successMessage": {
-    "message": "Opération réussie !"
+  "popupBlockedToday": {
+    "message": "Bloqués aujourd'hui",
+    "description": "Label pour le compteur de blocages du jour"
   },
-  "loading": {
-    "message": "Chargement en cours..."
+  "popupBlockedTotal": {
+    "message": "Total bloqués",
+    "description": "Label pour le compteur total de blocages"
   },
-  "settings": {
-    "message": "Paramètres"
+  "popupCurrentSite": {
+    "message": "Site actuel",
+    "description": "Label pour la section site courant"
   },
-  "save": {
-    "message": "Enregistrer"
+  "popupWhitelistAdd": {
+    "message": "Ajouter à la liste blanche",
+    "description": "Bouton pour désactiver le bloqueur sur le site courant"
   },
-  "cancel": {
-    "message": "Annuler"
+  "popupWhitelistRemove": {
+    "message": "Retirer de la liste blanche",
+    "description": "Bouton pour réactiver le bloqueur sur le site courant"
   },
-  "confirm": {
-    "message": "Confirmer"
+  "popupWhitelisted": {
+    "message": "Ce site est en liste blanche",
+    "description": "Message affiché quand le site est whitelisté"
   },
-  "close": {
-    "message": "Fermer"
+  "popupOptions": {
+    "message": "Options",
+    "description": "Bouton ouvrant la page d'options"
   },
-  "yes": {
-    "message": "Oui"
+  "popupReport": {
+    "message": "Signaler un problème",
+    "description": "Lien vers le formulaire de signalement"
   },
-  "no": {
-    "message": "Non"
+  "optionsTitle": {
+    "message": "Options - AriAdBlock",
+    "description": "Titre de la page d'options"
   },
-  "enabled": {
-    "message": "Activé"
+  "optionsGeneral": {
+    "message": "Général",
+    "description": "Onglet des paramètres généraux"
   },
-  "disabled": {
-    "message": "Désactivé"
+  "optionsWhitelist": {
+    "message": "Liste blanche",
+    "description": "Onglet de gestion de la whitelist"
   },
-  "toggleOn": {
-    "message": "Activer"
+  "optionsFilters": {
+    "message": "Filtres",
+    "description": "Onglet de gestion des listes de filtres"
   },
-  "toggleOff": {
-    "message": "Désactiver"
+  "optionsStats": {
+    "message": "Statistiques",
+    "description": "Onglet des statistiques"
   },
-  "version": {
-    "message": "Version"
+  "optionsAbout": {
+    "message": "À propos",
+    "description": "Onglet à propos"
   },
-  "updateAvailable": {
-    "message": "Mise à jour disponible"
+  "optionsEnableProtection": {
+    "message": "Activer la protection",
+    "description": "Case à cocher pour activer/désactiver globalement"
   },
-  "updateNow": {
-    "message": "Mettre à jour maintenant"
+  "optionsBlockAds": {
+    "message": "Bloquer les publicités",
+    "description": "Option pour bloquer les bannières et vidéos pub"
   },
-  "updateLater": {
-    "message": "Plus tard"
+  "optionsBlockTrackers": {
+    "message": "Bloquer les traqueurs",
+    "description": "Option pour bloquer les scripts de tracking"
   },
-  "feature1": {
-    "message": "Fonctionnalité 1"
+  "optionsBlockPopups": {
+    "message": "Bloquer les pop-ups",
+    "description": "Option pour bloquer les fenêtres pop-up"
   },
-  "feature2": {
-    "message": "Fonctionnalité 2"
+  "optionsBlockCookies": {
+    "message": "Bloquer les bandeaux de cookies",
+    "description": "Option pour masquer les consentements cookies"
   },
-  "feature3": {
-    "message": "Fonctionnalité 3"
+  "optionsStrictMode": {
+    "message": "Mode strict",
+    "description": "Option pour un blocage agressif"
   },
-  "privacyPolicy": {
-    "message": "Politique de confidentialité"
+  "optionsWhitelistLabel": {
+    "message": "Domaines en liste blanche (un par ligne) :",
+    "description": "Label pour la zone de texte de la whitelist"
   },
-  "termsOfService": {
-    "message": "Conditions d'utilisation"
+  "optionsWhitelistPlaceholder": {
+    "message": "exemple.com\nsous.domaine.fr",
+    "description": "Exemple de contenu pour la whitelist"
   },
-  "help": {
-    "message": "Aide"
+  "buttonSave": {
+    "message": "Enregistrer",
+    "description": "Bouton de sauvegarde"
   },
-  "contact": {
-    "message": "Contact"
+  "buttonReset": {
+    "message": "Réinitialiser",
+    "description": "Bouton de réinitialisation"
   },
-  "reportIssue": {
-    "message": "Signaler un problème"
+  "buttonClearStats": {
+    "message": "Effacer les statistiques",
+    "description": "Bouton pour reset les compteurs"
   },
-  "feedback": {
-    "message": "Donner un avis"
+  "buttonExport": {
+    "message": "Exporter",
+    "description": "Bouton d'export des paramètres"
+  },
+  "buttonImport": {
+    "message": "Importer",
+    "description": "Bouton d'import des paramètres"
+  },
+  "statsTotalBlocked": {
+    "message": "Total de requêtes bloquées",
+    "description": "Statistique globale"
+  },
+  "statsAdsBlocked": {
+    "message": "Publicités bloquées",
+    "description": "Catégorie pubs"
+  },
+  "statsTrackersBlocked": {
+    "message": "Traqueurs bloqués",
+    "description": "Catégorie trackers"
+  },
+  "statsRedirectsBlocked": {
+    "message": "Redirections bloquées",
+    "description": "Catégorie redirections"
+  },
+  "aboutVersion": {
+    "message": "Version",
+    "description": "Label version"
+  },
+  "aboutAuthor": {
+    "message": "Développé par AriAdBlock Team",
+    "description": "Crédit"
+  },
+  "aboutLicense": {
+    "message": "Licence MIT - Open Source",
+    "description": "Information licence"
+  },
+  "notificationWhitelistAdded": {
+    "message": "Site ajouté à la liste blanche",
+    "description": "Notification toast"
+  },
+  "notificationWhitelistRemoved": {
+    "message": "Site retiré de la liste blanche",
+    "description": "Notification toast"
+  },
+  "notificationSettingsSaved": {
+    "message": "Paramètres enregistrés",
+    "description": "Confirmation de sauvegarde"
+  },
+  "notificationImportSuccess": {
+    "message": "Import réussi",
+    "description": "Confirmation d'import"
+  },
+  "notificationImportError": {
+    "message": "Erreur lors de l'import du fichier",
+    "description": "Erreur d'import"
+  },
+  "contextMenuDisable": {
+    "message": "Désactiver sur ce site",
+    "description": "Menu contextuel"
+  },
+  "contextMenuEnable": {
+    "message": "Activer sur ce site",
+    "description": "Menu contextuel"
+  },
+  "contextMenuOptions": {
+    "message": "Options AriAdBlock",
+    "description": "Menu contextuel vers options"
+  },
+  "badgeText": {
+    "message": "BLOQUÉ",
+    "description": "Texte du badge sur l'icône"
+  },
+  "errorInvalidDomain": {
+    "message": "Domaine invalide",
+    "description": "Message d'erreur validation"
+  },
+  "footerVersion": {
+    "message": "v1.0.0",
+    "description": "Version dans le footer"
   }
 }
