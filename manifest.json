@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AriAdBlock NG",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Bloqueur de publicités nouvelle génération - rapide, léger et indétectable. Architecture MV3 avec DNR.",
   "permissions": [
     "storage",
