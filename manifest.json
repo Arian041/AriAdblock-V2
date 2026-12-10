@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AriAdBlock NG",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Bloqueur de publicités nouvelle génération - rapide, léger et indétectable. Architecture MV3 avec DNR.",
   "permissions": [
     "storage",
@@ -38,6 +38,24 @@
     }
   },
   "default_locale": "fr",
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset",
+        "enabled": true,
+        "path": "filters/ruleset.json"
+      },
+      {
+        "id": "redirect_ruleset",
+        "enabled": true,
+        "path": "filters/redirect_ruleset.json"
+      }
+    ]
+  },
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
