@@ -1,69 +1,56 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contrôleur - Popup</title>
-    <link rel="stylesheet" href="popup.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdBlock</title>
+  <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
-    <div class="popup-container">
-        <header class="popup-header">
-            <h1>Contrôleur</h1>
-        </header>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🛡️</span>
+        <span class="title">AdBlock</span>
+      </div>
+      <label class="switch" title="Activer / désactiver le bloqueur">
+        <input type="checkbox" id="masterToggle" />
+        <span class="slider"></span>
+      </label>
+    </header>
 
-        <div class="popup-section">
-            <h2>Statistiques</h2>
-            <div class="stats-container">
-                <div class="stat-item">
-                    <span class="stat-label">Sites bloqués aujourd'hui:</span>
-                    <span class="stat-value" id="today-blocked">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Total bloqué:</span>
-                    <span class="stat-value" id="total-blocked">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Temps économisé:</span>
-                    <span class="stat-value" id="time-saved">0h</span>
-                </div>
-            </div>
-        </div>
+    <div class="status" id="statusBanner">Bloqueur actif</div>
 
-        <div class="popup-section">
-            <h2>Contrôles rapides</h2>
-            <div class="toggle-container">
-                <div class="toggle-item">
-                    <label class="switch">
-                        <input type="checkbox" id="toggle-blocking">
-                        <span class="slider round"></span>
-                    </label>
-                    <span class="toggle-label">Bloquer les sites</span>
-                </div>
-                <div class="toggle-item">
-                    <label class="switch">
-                        <input type="checkbox" id="toggle-notifications">
-                        <span class="slider round"></span>
-                    </label>
-                    <span class="toggle-label">Notifications</span>
-                </div>
-            </div>
-        </div>
+    <section class="card site-card">
+      <div class="site-info">
+        <span class="label">Site actuel</span>
+        <span class="host" id="currentHost">—</span>
+      </div>
+      <button id="siteToggleBtn" class="btn btn-secondary">Autoriser ce site</button>
+    </section>
 
-        <div class="popup-section">
-            <h2>Whitelist rapide</h2>
-            <div class="whitelist-container">
-                <div class="whitelist-input">
-                    <input type="text" id="whitelist-input" placeholder="Ajouter un domaine (ex: facebook.com)" autocomplete="off">
-                    <button id="add-to-whitelist">Ajouter</button>
-                </div>
-                <div class="whitelist-list" id="whitelist-list">
-                    <!-- Liste dynamique ici -->
-                </div>
-            </div>
-        </div>
-    </div>
+    <section class="card stats-card">
+      <div class="stat">
+        <span class="stat-value" id="statToday">0</span>
+        <span class="stat-label">Bloquées aujourd'hui</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Total bloquées</span>
+      </div>
+    </section>
 
-    <script src="popup.js"></script>
+    <section class="actions">
+      <button id="optionsBtn" class="btn btn-primary">⚙️ Options</button>
+      <button id="reportBtn" class="btn btn-ghost">🚩 Signaler un problème</button>
+    </section>
+
+    <footer class="footer">
+      <span class="version">v1.0.0</span>
+      <span class="separator">•</span>
+      <span class="hint">Propulsé par DNR</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
 </body>
 </html>
