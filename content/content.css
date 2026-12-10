@@ -1,67 +1,150 @@
 /*
- * Styles cosmétiques pour l'extension de filtrage
- * Contient les styles pour masquer les éléments indésirables
- * et personnaliser l'affichage des sites cibles
+ * AriAdBlock NG — feuille de style cosmétique (manifest content_scripts)
+ * Masquage des éléments publicitaires et de tracking.
+ * Les règles dynamiques complémentaires sont injectées par content.js.
  */
 
-/* Masquage des éléments YouTube */
-.ytd-ad-container,
-.video-ads,
-.ad-showing,
-#secondary,
-#related,
-.ytd-watch-next-secondary-results-renderer,
-#comments,
-[data-ad-id],
-[data-yt3-video-id],
-.yt-social-share-buttons,
-.ytd-reel-shelf-renderer,
-.ytd-rich-item-renderer {
-    display: none !important;
+/* ============================================================
+   VARIABLES (personnalisation future)
+   ============================================================ */
+:root {
+  --ad-display: none !important;
+  --ad-visibility: hidden !important;
+  --ad-opacity: 0 !important;
+  --ad-height: 0 !important;
 }
 
-/* Style pour les vidéos YouTube */
-ytd-player {
-    background-color: #000000 !important;
-}
-
-/* Masquage des éléments de tracking */
+/* ============================================================
+   BLOCS PUBLICITAIRES GÉNÉRIQUES
+   ============================================================ */
+[id*="ad-banner"],
+[class*="ad-banner"],
+[id*="ad-container"],
+[class*="ad-container"],
+[id*="ad-wrapper"],
+[class*="ad-wrapper"],
+[id*="ad-slot"],
+[class*="ad-slot"],
+[id*="google-ad"],
+[class*="google-ad"],
+[id*="banner-ad"],
+[class*="banner-ad"],
+[id*="sponsored"],
+[class*="sponsored"],
+.adsbygoogle,
+.ad-placement,
+.ad-banner,
+.ad-slot,
 .ad-container,
-.tracking-pixel,
-.share-buttons {
-    display: none !important;
+[data-ad-slot],
+[data-ad-client],
+iframe[src*="doubleclick.net"],
+iframe[src*="googlesyndication.com"],
+iframe[src*="googleadservices.com"],
+iframe[src*="googletagmanager.com"] {
+  display: var(--ad-display);
+  visibility: var(--ad-visibility);
+  opacity: var(--ad-opacity);
+  height: var(--ad-height);
+  overflow: hidden !important;
+  pointer-events: none !important;
 }
 
-/* Style pour les boutons de lecture */
-.ytp-play-button {
-    background-color: #ff0000 !important;
-    border-radius: 50% !important;
+/* ============================================================
+   YOUTUBE — PUBLICITÉS VIDÉO & SPONSORING
+   ============================================================ */
+.ytp-ad-module,
+.ytp-ad-overlay-container,
+.ytp-ad-player-overlay,
+.ytp-ad-text,
+.ytp-ad-skip-button,
+.ytp-ad-duration-remaining,
+#skip-button,
+#masthead-ad,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-promoted-shelf-renderer,
+ytd-promoted-video-renderer,
+ytd-video-masthead-ad-v3-renderer,
+ytd-statement-banner-renderer,
+ytd-display-ad-renderer,
+ytd-banner-promo-renderer,
+ytd-search-pyv-renderer,
+ytd-compact-promoted-item-renderer,
+.ytd-promoted-sparkles-web-renderer,
+[class*="ad-showing"] .ytp-ad-overlay-container {
+  display: var(--ad-display);
+  visibility: var(--ad-visibility);
+  opacity: var(--ad-opacity);
+  height: var(--ad-height);
+  overflow: hidden !important;
 }
 
-/* Masquage des suggestions et recommandations */
-.ytd-rich-grid-renderer,
-.ytd-rich-item-renderer,
-.ytd-reel-shelf-renderer {
-    display: none !important;
+/* ============================================================
+   COOKIES / GDPR / NEWSLETTER / POPUPS
+   ============================================================ */
+[class*="cookie-consent"],
+[id*="cookie-consent"],
+[class*="cookie-banner"],
+[id*="cookie-banner"],
+[class*="gdpr-banner"],
+[id*="gdpr-banner"],
+[class*="gdpr-consent"],
+[id*="gdpr-consent"],
+[class*="newsletter-popup"],
+[id*="newsletter-popup"],
+[class*="newsletter-modal"],
+[id*="newsletter-modal"],
+[class*="cookie-notice"],
+[id*="cookie-notice"] {
+  display: var(--ad-display);
+  visibility: var(--ad-visibility);
+  opacity: var(--ad-opacity);
+  height: var(--ad-height);
+  overflow: hidden !important;
 }
 
-/* Style pour les pages de résultats de recherche */
-.gb_7a,
-#searchform,
-#result-stats {
-    display: none !important;
+/* ============================================================
+   RÉSEAUX SOCIAUX : BOUTONS DE PARTAGE & TRACKERS
+   ============================================================ */
+[class*="social-share"],
+[id*="social-share"],
+[class*="share-buttons"],
+[id*="share-buttons"],
+.fb-like,
+.twitter-share-button,
+.linkedin-share,
+[class*="sharethis"],
+[id*="sharethis"] {
+  display: var(--ad-display);
+  visibility: var(--ad-visibility);
 }
 
-/* Media queries pour différents appareils */
-@media (max-width: 768px) {
-    .ytd-video-primary-info-renderer {
-        width: 100% !important;
-    }
+/* ============================================================
+   OVERLAYS & MODALES INTRUSIVES
+   ============================================================ */
+[class*="modal-overlay"][class*="popup"],
+[id*="modal-overlay"][id*="popup"],
+[class*="popup-overlay"],
+[id*="popup-overlay"],
+[class*="exit-intent"],
+[id*="exit-intent"] {
+  display: var(--ad-display);
+  visibility: var(--ad-visibility);
+  opacity: var(--ad-opacity);
 }
 
-@media (min-width: 1200px) {
-    .ytd-watch-flexy {
-        max-width: 1200px !important;
-        margin: 0 auto !important;
-    }
+/* ============================================================
+   BARRE DE NOTIFICATION / TOAST PUBLICITAIRE
+   ============================================================ */
+[class*="promo-bar"],
+[id*="promo-bar"],
+[class*="top-banner-ad"],
+[id*="top-banner-ad"],
+[class*="sticky-ad"],
+[id*="sticky-ad"] {
+  display: var(--ad-display);
+  visibility: var(--ad-visibility);
+  height: var(--ad-height);
+  overflow: hidden !important;
 }
