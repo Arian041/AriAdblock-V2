@@ -1,74 +1,75 @@
-# Compiled output
-/dist/
-/dist-firefox/
-/build/
+# ============================================
+# .gitignore - AriAdBlock MV3
+# ============================================
 
-# Dependencies
-/node_modules/
-/bower_components/
-
-# Logs and debug files
+# --- Dépendances ---
+node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
 
-# Environment files
+# --- Environnement ---
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+*.env
 
-# IDE
-/.vscode/
-/.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Test coverage
-/coverage/
-
-# Build output
-/webpack-*
-/*.tsbuildinfo
-
-# Yarn
-.yarn/
-.yarnrc.yml
-
-# pnpm
-.pnpm-store/
-
-# Editor
+# --- IDE / Éditeurs ---
+.vscode/
+.idea/
 *.swp
 *.swo
-*.bak
-*.tmp
-*.log
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
 
-# Chrome/Firefox builds
+# --- Build / Distribution ---
+dist/
+build/
+out/
 *.crx
 *.xpi
+*.zip
+web-ext-artifacts/
 
-# Git
-/.git/
+# --- Logs ---
+logs/
+*.log
+debug.log
+
+# --- Tests / Coverage ---
+coverage/
+.nyc_output/
+test-results/
+benchmark-results/
+
+# --- Fichiers temporaires ---
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# --- Système d'exploitation ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# --- Chrome / Extension ---
+chrome-extension/
+*.pem
+*.key
+
+# --- Divers ---
+.DHT
+*.torrent
