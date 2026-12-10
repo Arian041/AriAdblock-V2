@@ -1,30 +1,36 @@
-# AriAdBlock – Bloqueur de publicités open-source
+# 🛡️ AriAdBlock MV3
 
-*AriAdBlock* est une extension navigateur légère et performante conçue pour bloquer les publicités intrusives tout en préservant la confidentialité des utilisateurs. Compatible avec **Chrome** et **Firefox**, elle offre une expérience de navigation fluide sans compromis sur la sécurité.
+Extension de blocage de publicités moderne pour Chrome et Firefox, basée sur **Manifest V3** et les règles **Declarative Net Request (DNR)**. Zéro build, JavaScript vanilla, performances optimisées.
 
----
-
-## 🚀 **Fonctionnalités**
-
-| **Fonctionnalité**               | **Description**                                                                 |
-|-----------------------------------|---------------------------------------------------------------------------------|
-| **Blocage des publicités**        | Suppression des bannières, pop-ups, vidéos auto-lancées et trackers.           |
-| **Protection anti-tracking**      | Blocage des scripts de suivi (Google Analytics, Facebook Pixel, etc.).          |
-| **Liste de filtres personnalisable** | Utilisation des listes EasyList, EasyPrivacy et des règles utilisateur.      |
-| **Compatibilité multi-navigateurs** | Fonctionne sur **Chrome**, **Firefox** et les navigateurs basés sur Chromium. |
-| **Open-source**                   | Code source disponible sur [GitHub](https://github.com/ariadblock/ariadblock). |
-| **Léger et rapide**               | Impact minimal sur les performances du navigateur.                            |
-| **Support des règles dynamiques** | Mise à jour automatique des listes de filtres.                                |
-| **Mode "Stealth"**                | Masquage des requêtes suspectes pour éviter la détection.                      |
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue.svg)](https://developer.chrome.com/docs/extensions/mv3/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-1.0.0-orange.svg)](RELEASE_NOTES.md)
 
 ---
 
-## 📥 **Installation**
+## ✨ Features
 
-### **Chrome / Edge / Brave**
-1. **Télécharger l'extension** :
-   - Depuis le [Chrome Web Store](https://chrome.google.com/webstore/detail/ariadblock) (lien officiel).
-   - *Alternative* : Télécharger le fichier `.crx` depuis [GitHub Releases](https://github.com/ariadblock/ariadblock/releases) et l'installer en mode développeur.
+- **🚫 Blocage réseau ultra-rapide** : Règles DNR compilées nativement par le navigateur (pas de JavaScript bloquant)
+- **🎨 Filtres cosmétiques avancés** : Masquage des éléments résiduels via CSS injecté (content scripts)
+- **🍪 Gestion des consentements cookies** : Masquage automatique des bannières de consentement (GDPR/CCPA)
+- **📺 Spécial YouTube** : Blocage des publicités vidéo et des shorts sponsorisés
+- **🔄 Redirections intelligentes** : Remplacement des trackers par des ressources neutres (redirect ruleset)
+- **📊 Statistiques en temps réel** : Compteur de requêtes bloquées par onglet et globalement
+- **⚡ Mode site par site** : Whitelist rapide depuis le popup, persistance des préférences
+- **🌍 Internationalisation** : Interface en français (extensible)
+- **🔒 Privacy first** : Aucune collecte de données, aucun appel externe, 100% local
 
-2. **Installation manuelle** :
+---
+
+## 📦 Installation
+
+### Chrome / Edge / Brave / Opera (Chromium)
+
+#### Via le Chrome Web Store (recommandé)
+1. Rendez-vous sur la page de l'extension sur le [Chrome Web Store](https://chrome.google.com/webstore) (lien à venir)
+2. Cliquez sur **"Ajouter à Chrome"**
+3. Confirmez l'installation
+
+#### Installation manuelle (développeur)
+1. Téléchargez ou clonez ce dépôt :
    
