@@ -1,50 +1,37 @@
 [
-  {
-    "id": 101,
-    "priority": 1,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "url": "https://www.example.org/"
-      }
-    },
-    "condition": {
-      "urlFilter": "*://*.olddomain.com/*",
-      "resourceTypes": [
-        "main_frame"
-      ]
-    }
-  },
-  {
-    "id": 102,
-    "priority": 2,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "url": "https://www.example.org/new-page"
-      }
-    },
-    "condition": {
-      "urlFilter": "*://*.olddomain.com/old-page",
-      "resourceTypes": [
-        "main_frame"
-      ]
-    }
-  },
-  {
-    "id": 103,
-    "priority": 3,
-    "action": {
-      "type": "redirect",
-      "redirect": {
-        "url": "https://www.secure-site.com/login"
-      }
-    },
-    "condition": {
-      "urlFilter": "*://*.insecure-site.com/login*",
-      "resourceTypes": [
-        "main_frame"
-      ]
-    }
-  }
+{"id":1,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||google-analytics.com/analytics.js^","resourceTypes":["script"]}},
+{"id":2,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||www.google-analytics.com/analytics.js^","resourceTypes":["script"]}},
+{"id":3,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||google-analytics.com/ga.js^","resourceTypes":["script"]}},
+{"id":4,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||www.google-analytics.com/ga.js^","resourceTypes":["script"]}},
+{"id":5,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||googletagmanager.com/gtag/js^","resourceTypes":["script"]}},
+{"id":6,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||www.googletagmanager.com/gtag/js^","resourceTypes":["script"]}},
+{"id":7,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||googletagmanager.com/gtm.js^","resourceTypes":["script"]}},
+{"id":8,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||www.googletagmanager.com/gtm.js^","resourceTypes":["script"]}},
+{"id":9,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||connect.facebook.net^/fbevents.js^","resourceTypes":["script"]}},
+{"id":10,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||facebook.net^/fbevents.js^","resourceTypes":["script"]}},
+{"id":11,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||mc.yandex.ru/metrika/watch.js^","resourceTypes":["script"]}},
+{"id":12,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||mc.yandex.ru/metrika/tag.js^","resourceTypes":["script"]}},
+{"id":13,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||clarity.ms/tag/^","resourceTypes":["script"]}},
+{"id":14,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||cdn.segment.com^","resourceTypes":["script"]}},
+{"id":15,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||sentry.io^","resourceTypes":["script"]}},
+{"id":16,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js^","resourceTypes":["script"]}},
+{"id":17,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||securepubads.g.doubleclick.net/tag/js/gpt.js^","resourceTypes":["script"]}},
+{"id":18,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||static.doubleclick.net/instream/ad_status.js^","resourceTypes":["script"]}},
+{"id":19,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.html"}},"condition":{"urlFilter":"||imasdk.googleapis.com^","resourceTypes":["sub_frame"]}},
+{"id":20,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||google-analytics.com/collect^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":21,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||www.google-analytics.com/collect^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":22,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||ssl.google-analytics.com/collect^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":23,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||analytics.google.com/g/collect^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":24,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||region1.google-analytics.com/g/collect^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":25,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/1x1.gif"}},"condition":{"urlFilter":"||facebook.com/tr^","resourceTypes":["image","ping","xmlhttprequest"]}},
+{"id":26,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||analytics.twitter.com^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":27,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||bat.bing.com^","resourceTypes":["xmlhttprequest","ping","image"]}},
+{"id":28,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||pagead2.googlesyndication.com^","resourceTypes":["xmlhttprequest","ping"]}},
+{"id":29,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||tpc.googlesyndication.com^","resourceTypes":["ping","xmlhttprequest"]}},
+{"id":30,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||adservice.google.com^","resourceTypes":["xmlhttprequest","ping"]}},
+{"id":31,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||api.segment.io^","resourceTypes":["script"]}},
+{"id":32,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||api.amplitude.com^","resourceTypes":["xmlhttprequest","ping"]}},
+{"id":33,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.txt"}},"condition":{"urlFilter":"||api.mixpanel.com^","resourceTypes":["xmlhttprequest","ping"]}},
+{"id":34,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.js"}},"condition":{"urlFilter":"||cdn.jsdelivr.net/npm/@sentry^","resourceTypes":["script"]}},
+{"id":35,"priority":1,"action":{"type":"redirect","redirect":{"extensionPath":"/redirects/noop.css"}},"condition":{"urlFilter":"||fonts.googleapis.com/css^","resourceTypes":["stylesheet"],"excludedInitiatorDomains":["youtube.com","youtu.be","google.com","googleapis.com","gstatic.com"]}}
 ]
