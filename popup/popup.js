@@ -1,95 +1,193 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialisation des données mock
-    let stats = {
-        todayBlocked: 0,
-        totalBlocked: 0,
-        timeSaved: 0
-    };
+(function () {
+  'use strict';
 
-    let whitelist = [
-        'twitter.com',
-        'youtube.com'
-    ];
+  const $ = (id) => document.getElementById(id);
 
-    // Charger les données depuis chrome.storage si disponibles
-    chrome.storage.local.get(['stats', 'whitelist'], function(result) {
-        if (result.stats) {
-            stats = result.stats;
-            updateStatsDisplay();
-        }
-        if (result.whitelist) {
-            whitelist = result.whitelist;
-            updateWhitelistDisplay();
-        }
-    });
+  const els = {
+    masterToggle: $('masterToggle'),
+    statusBanner: $('statusBanner'),
+    currentHost: $('currentHost'),
+    siteToggleBtn: $('siteToggleBtn'),
+    statToday: $('statToday'),
+    statTotal: $('statTotal'),
+    optionsBtn: $('optionsBtn'),
+    reportBtn: $('reportBtn'),
+  };
 
-    // Mettre à jour l'affichage des statistiques
-    function updateStatsDisplay() {
-        document.getElementById('today-blocked').textContent = stats.todayBlocked;
-        document.getElementById('total-blocked').textContent = stats.totalBlocked;
-        document.getElementById('time-saved').textContent = `${stats.timeSaved}h`;
-    }
+  let currentHost = null;
 
-    // Mettre à jour l'affichage de la whitelist
-    function updateWhitelistDisplay() {
-        const whitelistList = document.getElementById('whitelist-list');
-        whitelistList.innerHTML = '';
+  const state = {
+    enabled: true,
+    whitelist: [],
+    stats: { total: 0, today: 0, todayDate: '', bySite: {} },
+  };
 
-        whitelist.forEach(domain => {
-            const item = document.createElement('div');
-            item.className = 'whitelist-item';
+  function todayStr() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
 
-            const span = document.createElement('span');
-            span.textContent = domain;
-
-            const removeBtn = document.createElement('button');
-            removeBtn.textContent = 'Supprimer';
-            removeBtn.addEventListener('click', () => removeFromWhitelist(domain));
-
-            item.appendChild(span);
-            item.appendChild(removeBtn);
-            whitelistList.appendChild(item);
+  function sendMessage(msg) {
+    return new Promise((resolve) => {
+      try {
+        chrome.runtime.sendMessage(msg, (resp) => {
+          if (chrome.runtime.lastError) {
+            resolve(null);
+          } else {
+            resolve(resp);
+          }
         });
+      } catch (e) {
+        resolve(null);
+      }
+    });
+  }
+
+  function getStorage(keys) {
+    return new Promise((resolve) => {
+      try {
+        chrome.storage.local.get(keys, (res) => resolve(res || {}));
+      } catch (e) {
+        resolve({});
+      }
+    });
+  }
+
+  function setStorage(obj) {
+    return new Promise((resolve) => {
+      try {
+        chrome.storage.local.set(obj, () => resolve());
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
+  function formatNumber(n) {
+    if (typeof n !== 'number' || isNaN(n)) return '0';
+    return n.toLocaleString('fr-FR');
+  }
+
+  function isWhitelisted(host) {
+    if (!host) return false;
+    return state.whitelist.some((h) => host === h || host.endsWith('.' + h));
+  }
+
+  function render() {
+    els.masterToggle.checked = !!state.enabled;
+
+    if (state.enabled) {
+      els.statusBanner.textContent = 'Bloqueur actif';
+      els.statusBanner.classList.remove('off');
+    } else {
+      els.statusBanner.textContent = 'Bloqueur désactivé';
+      els.statusBanner.classList.add('off');
     }
 
-    // Ajouter un domaine à la whitelist
-    document.getElementById('add-to-whitelist').addEventListener('click', function() {
-        const input = document.getElementById('whitelist-input');
-        const domain = input.value.trim().toLowerCase();
+    els.currentHost.textContent = currentHost || '—';
+    els.currentHost.title = currentHost || '';
 
-        if (domain && !whitelist.includes(domain)) {
-            whitelist.push(domain);
-            chrome.storage.local.set({ whitelist: whitelist }, function() {
-                updateWhitelistDisplay();
-                input.value = '';
-            });
-        }
-    });
-
-    // Supprimer un domaine de la whitelist
-    function removeFromWhitelist(domain) {
-        whitelist = whitelist.filter(d => d !== domain);
-        chrome.storage.local.set({ whitelist: whitelist }, function() {
-            updateWhitelistDisplay();
-        });
+    if (currentHost && isWhitelisted(currentHost)) {
+      els.siteToggleBtn.textContent = 'Retirer de la liste blanche';
+      els.siteToggleBtn.classList.add('danger');
+    } else {
+      els.siteToggleBtn.textContent = 'Autoriser ce site';
+      els.siteToggleBtn.classList.remove('danger');
     }
 
-    // Gestion des toggles
-    document.getElementById('toggle-blocking').addEventListener('change', function() {
-        chrome.storage.local.set({ blockingEnabled: this.checked });
-    });
+    let today = state.stats.today || 0;
+    if (state.stats.todayDate !== todayStr()) today = 0;
 
-    document.getElementById('toggle-notifications').addEventListener('change', function() {
-        chrome.storage.local.set({ notificationsEnabled: this.checked });
-    });
+    els.statToday.textContent = formatNumber(today);
+    els.statTotal.textContent = formatNumber(state.stats.total || 0);
+  }
 
-    // Charger l'état des toggles
-    chrome.storage.local.get(['blockingEnabled', 'notificationsEnabled'], function(result) {
-        if (result.blockingEnabled !== undefined) {
-            document.getElementById('toggle-blocking').checked = result.blockingEnabled;
+  async function loadState() {
+    try {
+      const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
+      const tab = tabs && tabs[0];
+      if (tab && tab.url) {
+        try {
+          const u = new URL(tab.url);
+          if (u.protocol === 'http:' || u.protocol === 'https:') {
+            currentHost = u.hostname;
+          }
+        } catch (e) {
+          currentHost = null;
         }
-        if (result.notificationsEnabled !== undefined) {
-            document.getElementById('toggle-notifications').checked = result.notificationsEnabled;
-        }
-    });
-});
+      }
+    } catch (e) {
+      currentHost = null;
+    }
+
+    const resp = await sendMessage({ type: 'getState', host: currentHost });
+    if (resp && typeof resp === 'object') {
+      if (typeof resp.enabled === 'boolean') state.enabled = resp.enabled;
+      if (Array.isArray(resp.whitelist)) state.whitelist = resp.whitelist;
+      if (resp.stats && typeof resp.stats === 'object') state.stats = resp.stats;
+    }
+
+    if (!resp) {
+      const stored = await getStorage(['enabled', 'whitelist', 'stats']);
+      if (typeof stored.enabled === 'boolean') state.enabled = stored.enabled;
+      if (Array.isArray(stored.whitelist)) state.whitelist = stored.whitelist;
+      if (stored.stats && typeof stored.stats === 'object') state.stats = stored.stats;
+    }
+
+    render();
+  }
+
+  async function onMasterToggle() {
+    state.enabled = els.masterToggle.checked;
+    await setStorage({ enabled: state.enabled });
+    await sendMessage({ type: 'setEnabled', value: state.enabled });
+    render();
+  }
+
+  async function onSiteToggle() {
+    if (!currentHost) return;
+    let whitelist = state.whitelist.slice();
+    const whitelisted = isWhitelisted(currentHost);
+
+    if (whitelisted) {
+      whitelist = whitelist.filter((h) => !(currentHost === h || currentHost.endsWith('.' + h)));
+      await sendMessage({ type: 'removeWhitelist', host: currentHost });
+    } else {
+      if (whitelist.indexOf(currentHost) === -1) whitelist.push(currentHost);
+      await sendMessage({ type: 'addWhitelist', host: currentHost });
+    }
+
+    state.whitelist = whitelist;
+    await setStorage({ whitelist: whitelist });
+    await sendMessage({ type: 'toggleSite', host: currentHost, whitelisted: !whitelisted });
+    render();
+  }
+
+  function onOptions() {
+    if (chrome.runtime.openOptionsPage) {
+      chrome.runtime.openOptionsPage();
+    } else {
+      window.open(chrome.runtime.getURL('options/options.html'));
+    }
+  }
+
+  function onReport() {
+    const base = 'https://github.com/example/adblock/issues/new';
+    const url = currentHost ? base + '?title=' + encodeURIComponent('Problème sur ' + currentHost) : base;
+    try {
+      chrome.tabs.create({ url: url });
+    } catch (e) {
+      window.open(url, '_blank');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    els.masterToggle.addEventListener('change', onMasterToggle);
+    els.siteToggleBtn.addEventListener('click', onSiteToggle);
+    els.optionsBtn.addEventListener('click', onOptions);
+    els.reportBtn.addEventListener('click', onReport);
+    loadState();
+  });
+})();
