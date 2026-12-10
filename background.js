@@ -220,6 +220,22 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       });
       return true; // réponse asynchrone
     }
+    case 'GET_SPONSOR_SEGMENTS': {
+      // SponsorBlock : fetch depuis le service worker (le CSP des pages bloque
+      // les fetch des content scripts). Appelé uniquement pour les pages YouTube.
+      const videoId = message.videoId;
+      if (!videoId || typeof videoId !== 'string' || videoId.length > 20) { sendResponse({ success: false, segments: [] }); return false; }
+      const cats = 'sponsor,selfpromo,interaction,intro,outro,preview,music_offtopic,filler';
+      fetch('https://sponsor.ajay.app/api/skipSegments?videoID=' + encodeURIComponent(videoId) + '&categories=' + encodeURIComponent(cats))
+        .then(r => (r.ok ? r.json() : []))
+        .then(data => {
+          const segments = Array.isArray(data) ? data.map(d => d && d.segment).filter(s => Array.isArray(s) && s.length === 2) : [];
+          sendResponse({ success: true, segments: segments });
+        })
+        .catch(() => sendResponse({ success: false, segments: [] }));
+      return true; // réponse asynchrone
+    }
+
     case 'GET_STATS':
       sendResponse({
         success: true,
