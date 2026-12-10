@@ -203,6 +203,23 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || !message.type) return false;
 
   switch (message.type) {
+    case 'CLEAN_TRACKING_COOKIES': {
+      // Supprime les cookies de tracking du domaine demandeur (permission "cookies")
+      const names = (message.payload && message.payload.cookieNames) || [];
+      const domain = (message.payload && message.payload.domain) || '';
+      if (!domain || typeof chrome.cookies === 'undefined') { sendResponse({ success: false }); return false; }
+      chrome.cookies.getAll({ domain }, (cookies) => {
+        let removed = 0;
+        for (const c of cookies || []) {
+          if (names.includes(c.name)) {
+            chrome.cookies.remove({ url: (c.secure ? 'https://' : 'http://') + c.domain + c.path, name: c.name });
+            removed++;
+          }
+        }
+        sendResponse({ success: true, removed });
+      });
+      return true; // réponse asynchrone
+    }
     case 'GET_STATS':
       sendResponse({
         success: true,
