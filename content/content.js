@@ -18,12 +18,12 @@
     '_ga', '_gl', 'ref', 'ref_src', 'spm', 'scm', 'igshid', 'wickedid'
   ];
 
+  // UNIQUEMENT des cookies de tracking purs — JAMAIS de cookies de session/auth
+  // (xs, c_user, SID, SAPISID... supprimeraient la connexion de l'utilisateur).
   const TRACKING_COOKIE_NAMES = [
-    'VISITOR_INFO1_LIVE', 'YSC', 'GPS', 'PREF', 'NID',
-    '_ga', '_gid', '_gat', '__gads', '__gpi', '__gfu',
-    'IDE', 'test_cookie', 'fr', 'datr', 'sb', 'c_user', 'xs',
-    'act', 'presence', '_fbp', 'personalization_id',
-    'SSID', 'HSID', 'SAPISID', 'APISID', 'SID', 'LOGIN_INFO'
+    'VISITOR_INFO1_LIVE', 'YSC', 'GPS', 'NID',
+    '_ga', '_gid', '_gat', '_gat_gtag_*', '__gads', '__gpi', '__gfu',
+    'IDE', 'test_cookie', '_fbp', 'personalization_id', '_hjSessionUser', 'ajs_anonymous_id'
   ];
 
   const TRACKING_DOMAINS = [
@@ -121,12 +121,12 @@
     'adcash.com', 'mgid.com', 'taboola.com', 'outbrain.com'
   ];
 
-  // Textes des boutons "Tout accepter" des principaux CMP (cookies)
+  // Textes des boutons d'ACCEPTATION uniquement (on ne clique jamais sur
+  // "refuser" : l'objectif est que le cookie de consentement soit posé).
   const CONSENT_ACCEPT_TEXTS = [
     /tout accepter/i, /accept all/i, /j'accepte/i, /tout autoriser/i,
-    /allow all/i, /accepter tout/i, /accept cookies/i, /agree/i,
-    /tout refuser/i, /refuser tout/i, /reject all/i, /refuse all/i,
-    /compris/i, /got it/i, /ok/i
+    /allow all/i, /accepter tout/i, /accept cookies/i, /accept/i, /agree/i,
+    /compris/i, /got it/i
   ];
 
   // API SponsorBlock
@@ -645,11 +645,11 @@
         // le clic doit quand même être tenté (le CMP écoute au niveau document).
         try { btn.click(); log('Consentement: bouton CMP cliqué'); } catch (e) { /* noop */ }
       }
-      // 2. Boutons visibles dont le texte correspond à "accepter/refuser tout"
-      const clickables = document.querySelectorAll('button, a[role="button"], [onclick]');
+      // 2. Boutons dont le texte correspond à "accepter" — même masqués par le CSS
+      // (el.click() fonctionne sur display:none, et il faut poser le cookie de consentement)
+      const clickables = document.querySelectorAll('button, a[role="button"], a[href*="accept" i], [onclick]');
       for (const el of clickables) {
         try {
-          if (el.offsetParent === null) continue;
           const text = (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 60);
           if (!text) continue;
           if (CONSENT_ACCEPT_TEXTS.some(re => re.test(text))) {
