@@ -1,62 +1,126 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paramètres - Contrôleur</title>
-    <link rel="stylesheet" href="options.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Options — AdBlock</title>
+  <link rel="stylesheet" href="options.css" />
 </head>
 <body>
-    <div class="options-container">
-        <header class="options-header">
-            <h1>Paramètres</h1>
-        </header>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">🛡️</span>
+        <div class="brand-text">
+          <h1>AdBlock</h1>
+          <p class="subtitle">Options et réglages</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="header-label">Bloqueur</span>
+        <label class="switch">
+          <input type="checkbox" id="masterToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
 
-        <div class="options-section">
-            <h2>Statistiques</h2>
-            <div class="stats-container">
-                <div class="stat-item">
-                    <span class="stat-label">Sites bloqués aujourd'hui:</span>
-                    <span class="stat-value" id="today-blocked">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Total bloqué:</span>
-                    <span class="stat-value" id="total-blocked">0</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-label">Temps économisé:</span>
-                    <span class="stat-value" id="time-saved">0h</span>
-                </div>
-            </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="stats">📊 Statistiques</button>
+      <button class="tab" data-tab="whitelist">✅ Liste blanche</button>
+      <button class="tab" data-tab="filters">📝 Filtres personnalisés</button>
+      <button class="tab" data-tab="settings">⚙️ Paramètres</button>
+    </nav>
+
+    <main class="content">
+      <section id="tab-stats" class="panel active">
+        <h2>Statistiques de blocage</h2>
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-value" id="statTotal">0</span>
+            <span class="stat-label">Total bloquées</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statToday">0</span>
+            <span class="stat-label">Aujourd'hui</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statSites">0</span>
+            <span class="stat-label">Sites suivis</span>
+          </div>
         </div>
 
-        <div class="options-section">
-            <h2>Whitelist</h2>
-            <div class="whitelist-container">
-                <div class="whitelist-input">
-                    <input type="text" id="whitelist-input" placeholder="Ajouter un domaine (ex: facebook.com)" autocomplete="off">
-                    <button id="add-to-whitelist">Ajouter</button>
-                </div>
-                <div class="whitelist-list" id="whitelist-list">
-                    <!-- Liste dynamique ici -->
-                </div>
-            </div>
-        </div>
+        <h3>Top des sites</h3>
+        <ul class="top-list" id="topSites">
+          <li class="empty">Aucune donnée pour le moment.</li>
+        </ul>
 
-        <div class="options-section">
-            <h2>Filtres personnalisés</h2>
-            <div class="filters-container">
-                <div class="filter-input">
-                    <input type="text" id="filter-input" placeholder="Ajouter un filtre (ex: *facebook*)" autocomplete="off">
-                    <button id="add-filter">Ajouter</button>
-                </div>
-                <div class="filter-list" id="filter-list">
-                    <!-- Liste dynamique ici -->
-                </div>
-            </div>
+        <div class="panel-actions">
+          <button id="resetStatsBtn" class="btn btn-danger">🗑️ Réinitialiser les statistiques</button>
         </div>
-    </div>
+      </section>
 
-    <script src="options.js"></script>
+      <section id="tab-whitelist" class="panel">
+        <h2>Liste blanche</h2>
+        <p class="hint">Les sites de cette liste ne seront pas filtrés. Un domaine couvre aussi ses sous-domaines (ex. <code>example.com</code> couvre <code>www.example.com</code>).</p>
+        <div class="add-row">
+          <input type="text" id="whitelistInput" class="input" placeholder="exemple.com" autocomplete="off" />
+          <button id="addWhitelistBtn" class="btn btn-primary">Ajouter</button>
+        </div>
+        <p class="error" id="whitelistError"></p>
+        <ul class="wl-list" id="whitelistList">
+          <li class="empty">Aucun site en liste blanche.</li>
+        </ul>
+      </section>
+
+      <section id="tab-filters" class="panel">
+        <h2>Filtres personnalisés</h2>
+        <p class="hint">Une règle par ligne, syntaxe type Adblock (<code>||ads.example.com^</code>, <code>##.banner-ad</code>, <code>example.com##.popup</code>). Les règles sont appliquées en plus des listes intégrées.</p>
+        <textarea id="customFiltersArea" class="textarea" rows="14" spellcheck="false" placeholder="||doubleclick.net^&#10;##.ad-banner&#10;example.com##.sponsored"></textarea>
+        <div class="panel-actions">
+          <button id="saveFiltersBtn" class="btn btn-primary">💾 Enregistrer les filtres</button>
+          <span class="save-status" id="filtersStatus"></span>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="panel">
+        <h2>Paramètres de filtrage</h2>
+        <div class="settings-list">
+          <label class="setting">
+            <input type="checkbox" id="setBlockAds" />
+            <span class="setting-text"><strong>Bloquer les publicités</strong><small>Requêtes vers les serveurs de pub connues.</small></span>
+          </label>
+          <label class="setting">
+            <input type="checkbox" id="setBlockTrackers" />
+            <span class="setting-text"><strong>Bloquer les traqueurs</strong><small>Scripts et requêtes de pistage.</small></span>
+          </label>
+          <label class="setting">
+            <input type="checkbox" id="setBlockCookies" />
+            <span class="setting-text"><strong>Bloquer les bandeaux de cookies</strong><small>Masque les popups de consentement.</small></span>
+          </label>
+          <label class="setting">
+            <input type="checkbox" id="setBlockYouTube" />
+            <span class="setting-text"><strong>Bloquer les pubs YouTube</strong><small>Masque les annonces vidéo et les overlays.</small></span>
+          </label>
+          <label class="setting">
+            <input type="checkbox" id="setBlockSocial" />
+            <span class="setting-text"><strong>Bloquer les widgets sociaux</strong><small>Boutons de partage et embeds.</small></span>
+          </label>
+          <label class="setting">
+            <input type="checkbox" id="setCosmetic" />
+            <span class="setting-text"><strong>Filtrage cosmétique</strong><small>Masque les éléments résiduels dans les pages.</small></span>
+          </label>
+        </div>
+        <p class="save-status" id="settingsStatus"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span class="version">AdBlock v1.0.0</span>
+      <span class="separator">•</span>
+      <span>Extension MV3 — DeclarativeNetRequest</span>
+    </footer>
+  </div>
+  <script src="options.js"></script>
 </body>
 </html>
