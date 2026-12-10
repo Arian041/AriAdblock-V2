@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Fixture consentement cookies</title></head>
+<body>
+  <div id="onetrust-banner-sdk" class="cookie-banner">
+    <span>Ce site utilise des cookies.</span>
+    <button id="onetrust-accept-btn-handler" onclick="document.getElementById('clicked').textContent='CLICKED'">Tout accepter</button>
+  </div>
+  <div class="gdpr-banner" id="gdpr">GDPR banner</div>
+  <a id="redirect-link" href="https://ouo.io/test123">Voir la suite</a>
+  <div id="clicked">NOT-CLICKED</div>
+  <pre id="results">PENDING</pre>
+  <script>
+    // Le script de contenu vit dans un monde isolé : on teste le garde anti-redirect
+    // via un vrai clic sur le lien (l'écouteur capture de l'extension doit preventDefault).
+    // Clic différé : le content script s'initialise à DOMContentLoaded.
+    setTimeout(() => {
+      try { document.getElementById('redirect-link').click(); } catch (e) {}
+    }, 1500);
+    setTimeout(() => {
+      const banner = document.getElementById('onetrust-banner-sdk');
+      const gdpr = document.getElementById('gdpr');
+      document.getElementById('results').textContent = JSON.stringify({
+        bannerHidden: getComputedStyle(banner).display === 'none',
+        gdprHidden: getComputedStyle(gdpr).display === 'none',
+        acceptClicked: document.getElementById('clicked').textContent === 'CLICKED',
+        openBlocked: location.href.indexOf('consent.html') !== -1 ? 'BLOCKED' : 'ALLOWED'
+      });
+    }, 4000);
+  </script>
+</body>
+</html>
