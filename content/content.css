@@ -148,3 +148,47 @@ ytd-compact-promoted-item-renderer,
   height: var(--ad-height);
   overflow: hidden !important;
 }
+
+/* ============================================================
+   ARIADBLOCK NG — v1.0.1 : YouTube accueil, Twitch, consentements
+   ============================================================ */
+ytd-rich-grid-ad-slot-renderer,
+ytd-rich-item-renderer:has(ytd-display-ad-renderer),
+ytd-video-renderer:has(ytd-ad-slot-renderer),
+ytd-search-pyv-renderer:has(ytd-ad-slot-renderer),
+ytd-horizontal-card-list-renderer:has(ytd-ad-slot-renderer),
+ytd-banner-promo-renderer,
+ytd-video-masthead-ad-v3-renderer,
+ytd-statement-banner-renderer,
+#masthead-ad,
+#player-ads {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Twitch : bannières et overlays publicitaires */
+[data-a-target="animated-ad-banner"],
+[data-a-target="player-ad-banner"],
+[data-a-target="player-overlay-ad-notice"],
+.video-ads__ad-container,
+.video-player__overlay-ad,
+.tw-animated-ad-banner,
+.player-ad-notice {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Bannières de consentement cookies (CMP) */
+#onetrust-banner-sdk,
+.onetrust-pc-dark-filter,
+#didomiHost,
+.didomi-popup-container,
+#axeptio_overlay,
+.axeptio-banner,
+[id*="consent-banner"],
+[class*="consent-banner"],
+.ytd-consent-bump-v2-renderer,
+tp-yt-paper-dialog:has([aria-label*="cookie" i]) {
+  display: none !important;
+  visibility: hidden !important;
+}
