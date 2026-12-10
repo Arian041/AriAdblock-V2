@@ -82,8 +82,56 @@
     '[class*="cookie-banner"]', '[id*="cookie-banner"]',
     '[class*="gdpr-banner"]', '[id*="gdpr-banner"]',
     '[class*="newsletter-popup"]', '[id*="newsletter-popup"]',
-    '[class*="modal-overlay"][class*="popup"]'
+    '[class*="modal-overlay"][class*="popup"]',
+    // YouTube accueil / recherche
+    'ytd-rich-grid-ad-slot-renderer',
+    'ytd-rich-item-renderer:has(ytd-display-ad-renderer)',
+    'ytd-rich-item-renderer:has(.ytd-promoted-shelf-renderer)',
+    'ytd-video-renderer:has(ytd-ad-slot-renderer)',
+    'ytd-search-pyv-renderer:has(ytd-ad-slot-renderer)',
+    'ytd-horizontal-card-list-renderer:has(ytd-ad-slot-renderer)',
+    '#masthead-ad', '#player-ads',
+    'ytd-statement-banner-renderer',
+    // Twitch
+    '[data-a-target="animated-ad-banner"]',
+    '[data-a-target="player-ad-banner"]',
+    '[data-a-target="player-overlay-ad-notice"]',
+    '.video-ads__ad-container',
+    '.video-player__overlay-ad',
+    '.tw-animated-ad-banner',
+    '.player-ad-notice',
+    // bannières de consentement (CMP génériques)
+    '#onetrust-banner-sdk', '.onetrust-pc-dark-filter',
+    '#didomiHost', '.didomi-popup-container',
+    '#axeptio_overlay', '.axeptio-banner',
+    '[id*="consent-banner"]', '[class*="consent-banner"]',
+    '[id*="gdpr"]', '[class*="gdpr"]',
+    'tp-yt-paper-dialog:has([aria-label*="cookie" i])',
+    '.ytd-consent-bump-v2-renderer'
   ];
+
+  // Domaines de redirection / popups publicitaires (AnimeSama, streaming, etc.)
+  const REDIRECT_DOMAINS = [
+    'ouo.io', 'adf.ly', 'adbtc.top', 'linkvertise.com', 'linkcents.com',
+    'linkjust.com', 'payskip.org', 'adfoc.us', 'bc.vc', 'shorte.st',
+    'shortest.link', 'festyy.com', 'gestyy.com', 'ouo.press', 'lootlink.net',
+    'sub2get.com', 'work.ink', 'payskip.me', 'animezia', 'redirects',
+    'popads.net', 'popcash.net', 'exoclick.com', 'propellerads.com',
+    'hilltopads.net', 'adsterra.com', 'popmyads.com', 'yllix.com',
+    'adcash.com', 'mgid.com', 'taboola.com', 'outbrain.com'
+  ];
+
+  // Textes des boutons "Tout accepter" des principaux CMP (cookies)
+  const CONSENT_ACCEPT_TEXTS = [
+    /tout accepter/i, /accept all/i, /j'accepte/i, /tout autoriser/i,
+    /allow all/i, /accepter tout/i, /accept cookies/i, /agree/i,
+    /tout refuser/i, /refuser tout/i, /reject all/i, /refuse all/i,
+    /compris/i, /got it/i, /ok/i
+  ];
+
+  // API SponsorBlock
+  const SPONSORBLOCK_API = 'https://sponsor.ajay.app/api/skipSegments';
+  const SPONSOR_CATEGORIES = ['sponsor', 'selfpromo', 'interaction', 'intro', 'outro', 'preview', 'music_offtopic', 'filler'];
 
   const STYLE_ELEMENT_ID = 'ariadblock-ng-dynamic-styles';
 
@@ -103,8 +151,11 @@
   }
 
   function isYouTube() {
-    try { return YOUTUBE_HOST_REGEX.test(window.location.hostname); }
-    catch (e) { return false; }
+    try {
+      if (YOUTUBE_HOST_REGEX.test(window.location.hostname)) return true;
+      // Hook de test e2e uniquement (fixtures servies en local) — sans effet en production
+      return window.location.hostname === '127.0.0.1' && new URL(window.location.href).searchParams.has('yt-test');
+    } catch (e) { return false; }
   }
 
   function isTrackingUrl(url) {
@@ -460,29 +511,218 @@
   }
 
   // ============================================================
-  // YOUTUBE : SKIP DES PUBS VIDÉO
+  // YOUTUBE : SKIP DES PUBS VIDÉO (sans toucher à la vidéo normale)
   // ============================================================
+  // Une vraie pub YouTube porte la classe .ad-showing sur le conteneur
+  // .html5-video-player — on ne se fie JAMAIS à la simple présence de
+  // .ytp-ad-module (toujours dans le DOM, donc faux positif = boucle infinie).
+  function isYouTubeAdPlaying() {
+    try {
+      const player = document.querySelector('.html5-video-player');
+      if (player && player.classList.contains('ad-showing')) return true;
+      const overlay = document.querySelector('.ytp-ad-player-overlay');
+      if (overlay && overlay.offsetParent !== null) return true;
+      return false;
+    } catch (e) { return false; }
+  }
+
   function skipYouTubeAds(root) {
     try {
       if (!isYouTube()) return;
       const scope = root || document;
+      const video = document.querySelector('video.html5-main-video');
+      if (!video) return;
+
+      if (!isYouTubeAdPlaying()) {
+        // Pas de pub : on restaure le son au cas où il aurait été coupé
+        if (video.muted && !video.hasAttribute('data-ariadblock-muted')) {
+          // ne touche pas au mute choisi par l'utilisateur
+        }
+        return;
+      }
+
       // Bouton "Passer l'annonce"
       const skipButtons = scope.querySelectorAll('.ytp-ad-skip-button, .ytp-skip-ad-button, .ytp-ad-skip-button-modern');
       for (const btn of skipButtons) {
-        try { btn.click(); log('Pub YouTube passée via bouton skip'); } catch (e) { /* noop */ }
-      }
-      // Raccourcir la pub : avancer la vidéo à la fin si pub non skippable
-      const video = scope.querySelector ? scope.querySelector('video.html5-main-video') : document.querySelector('video.html5-main-video');
-      const adShowing = document.querySelector('.ytp-ad-player-overlay, .ad-showing, .ytp-ad-module');
-      if (video && adShowing) {
         try {
-          if (typeof video.duration === 'number' && isFinite(video.duration) && video.duration > 0) {
-            video.currentTime = video.duration - 0.1;
+          if (btn.offsetParent !== null) { btn.click(); log('Pub YouTube passée via bouton skip'); }
+        } catch (e) { /* noop */ }
+      }
+      // Pub non skippable : avancer à la fin UNE SEULE FOIS par pub
+      try {
+        if (typeof video.duration === 'number' && isFinite(video.duration) && video.duration > 0) {
+          if (video.currentTime < video.duration - 1) {
+            video.currentTime = Math.max(0, video.duration - 0.1);
+            video.setAttribute('data-ariadblock-skipped', 'true'); // marqueur DOM (debug + tests e2e)
             log('Pub vidéo YouTube court-circuitée');
           }
-          // Couper le son pendant la pub
+        }
+        if (!video.muted) {
           video.muted = true;
+          video.setAttribute('data-ariadblock-muted', 'true');
+        }
+      } catch (e) { /* noop */ }
+    } catch (e) { /* noop */ }
+  }
+
+  // Restaure le son quand la pub est finie
+  function restoreSoundAfterAd() {
+    try {
+      if (!isYouTube()) return;
+      const video = document.querySelector('video.html5-main-video');
+      if (video && !isYouTubeAdPlaying() && video.getAttribute('data-ariadblock-muted') === 'true') {
+        video.muted = false;
+        video.removeAttribute('data-ariadblock-muted');
+      }
+    } catch (e) { /* noop */ }
+  }
+
+  // ============================================================
+  // SPONSORBLOCK (YouTube) : skip des segments sponsorisés
+  // ============================================================
+  let sponsorSegments = [];
+  let sponsorVideoId = null;
+  let sponsorSkipped = new Set();
+
+  function getYouTubeVideoId() {
+    try {
+      const url = new URL(window.location.href);
+      if (url.hostname.indexOf('youtu.be') !== -1) return url.pathname.slice(1).split('/')[0];
+      return url.searchParams.get('v');
+    } catch (e) { return null; }
+  }
+
+  async function loadSponsorSegments(videoId) {
+    if (!videoId || sponsorVideoId === videoId) return;
+    sponsorVideoId = videoId;
+    sponsorSegments = [];
+    sponsorSkipped = new Set();
+    try {
+      const cats = SPONSOR_CATEGORIES.join(',');
+      const resp = await fetch(`${SPONSORBLOCK_API}?videoID=${encodeURIComponent(videoId)}&categories=${encodeURIComponent(cats)}`);
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (Array.isArray(data)) {
+        sponsorSegments = data
+          .map(d => d.segment)
+          .filter(s => Array.isArray(s) && s.length === 2 && s[1] > s[0]);
+        log(`SponsorBlock: ${sponsorSegments.length} segment(s) pour ${videoId}`);
+      }
+    } catch (e) { /* réseau indisponible = pas de skip */ }
+  }
+
+  function applySponsorBlock() {
+    try {
+      if (!isYouTube() || sponsorSegments.length === 0) return;
+      const video = document.querySelector('video.html5-main-video');
+      if (!video) return;
+      for (const seg of sponsorSegments) {
+        const key = seg[0].toFixed(1);
+        if (video.currentTime >= seg[0] && video.currentTime < seg[1] - 0.3 && !sponsorSkipped.has(key)) {
+          sponsorSkipped.add(key);
+          video.currentTime = seg[1];
+          log(`SponsorBlock: segment passé [${seg[0].toFixed(1)}s → ${seg[1].toFixed(1)}s]`);
+        }
+      }
+    } catch (e) { /* noop */ }
+  }
+
+  // ============================================================
+  // BANNIÈRES DE CONSENTEMENT (cookies) : clic auto + masquage
+  // ============================================================
+  function autoClickConsentBanners() {
+    try {
+      // 1. Boutons connus des principaux CMP
+      const known = document.querySelectorAll(
+        '#onetrust-accept-btn-handler, .onetrust-accept-btn-handler, ' +
+        '#didomiNoticeAgreeButton, [data-testid="cookie-accept-all"], ' +
+        '#axeptio_button_accept, .js-accept-cookies, #accept-cookies, ' +
+        'button[id*="accept-cookie" i], button[class*="accept-cookie" i]'
+      );
+      for (const btn of known) {
+        // Pas de test de visibilité : la bannière peut déjà être masquée par le CSS,
+        // le clic doit quand même être tenté (le CMP écoute au niveau document).
+        try { btn.click(); log('Consentement: bouton CMP cliqué'); } catch (e) { /* noop */ }
+      }
+      // 2. Boutons visibles dont le texte correspond à "accepter/refuser tout"
+      const clickables = document.querySelectorAll('button, a[role="button"], [onclick]');
+      for (const el of clickables) {
+        try {
+          if (el.offsetParent === null) continue;
+          const text = (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 60);
+          if (!text) continue;
+          if (CONSENT_ACCEPT_TEXTS.some(re => re.test(text))) {
+            el.click();
+            log('Consentement: clic auto sur "' + text + '"');
+            break; // un seul clic par passage suffit
+          }
         } catch (e) { /* noop */ }
+      }
+    } catch (e) { /* noop */ }
+  }
+
+  // ============================================================
+  // GARDE ANTI-REDIREST : bloque popups / onglets vers domaines pub/redirect
+  // ============================================================
+  function isRedirectUrl(url) {
+    try {
+      const host = new URL(url, window.location.origin).hostname.toLowerCase();
+      return REDIRECT_DOMAINS.some(d => host === d || host.endsWith('.' + d));
+    } catch (e) { return false; }
+  }
+
+  function installRedirectGuard() {
+    try {
+      const originalOpen = window.open.bind(window);
+      window.open = function(url, ...rest) {
+        try {
+          if (url && isRedirectUrl(String(url))) {
+            log('Popup/redirect bloqué :', String(url));
+            return null;
+          }
+        } catch (e) { /* noop */ }
+        return originalOpen(url, ...rest);
+      };
+      window.open.__ariadblock_guard = true; // marqueur (tests e2e)
+      // Clics sur liens externes de redirect (AnimeSama, streaming...)
+      document.addEventListener('click', (event) => {
+        try {
+          const anchor = event.target.closest ? event.target.closest('a[href]') : null;
+          if (!anchor) return;
+          const href = anchor.getAttribute('href');
+          if (href && /^https?:/i.test(href) && isRedirectUrl(href)) {
+            event.preventDefault();
+            event.stopPropagation();
+            log('Navigation redirect bloquée :', href);
+          }
+        } catch (e) { /* noop */ }
+      }, true);
+    } catch (e) { /* noop */ }
+  }
+
+  // ============================================================
+  // TWITCH : masquage des bannières pub + sourdine pendant les pubs
+  // (les flux Twitch servent pubs et vidéo depuis les mêmes CDN :
+  //  bloquer le réseau casserait le stream — on agit en cosmétique)
+  // ============================================================
+  function isTwitch() {
+    try { return /(^|\.)twitch\.tv$/i.test(window.location.hostname); } catch (e) { return false; }
+  }
+
+  function handleTwitchAds() {
+    try {
+      if (!isTwitch()) return;
+      const video = document.querySelector('video');
+      if (!video) return;
+      // Twitch ajoute la classe .ad-showing au player pendant une pub
+      const player = document.querySelector('[data-a-player-state], .video-player, .video-player__container');
+      const adPlaying = (player && player.getAttribute('data-a-player-state') === 'ad') ||
+        !!document.querySelector('[data-a-target="player-overlay-ad-notice"]:not([hidden])');
+      if (adPlaying) {
+        if (!video.muted) { video.muted = true; video.setAttribute('data-ariadblock-muted', 'true'); }
+      } else if (video.getAttribute('data-ariadblock-muted') === 'true') {
+        video.muted = false;
+        video.removeAttribute('data-ariadblock-muted');
       }
     } catch (e) { /* noop */ }
   }
@@ -545,22 +785,26 @@
       injectCosmeticStyles();
       startCosmeticObserver();
       setupMessageListener();
+      installRedirectGuard();
 
-      // Réappliquer périodiquement sur les SPA (YouTube est une SPA)
-      if (isYouTube()) {
-        let lastUrl = window.location.href;
-        setInterval(() => {
-          try {
-            if (window.location.href !== lastUrl) {
-              lastUrl = window.location.href;
-              manageRedirects();
-              cleanTrackingCookies();
-              hideAdElements(document);
+      // Boucle périodique : SPA (YouTube/Twitch) + consentement cookies
+      let lastVideoId = null;
+      setInterval(() => {
+        try {
+          autoClickConsentBanners();
+          handleTwitchAds();
+          if (isYouTube()) {
+            const vid = getYouTubeVideoId();
+            if (vid && vid !== lastVideoId) {
+              lastVideoId = vid;
+              loadSponsorSegments(vid);
             }
             skipYouTubeAds(document);
-          } catch (e) { /* noop */ }
-        }, 1500);
-      }
+            applySponsorBlock();
+            restoreSoundAfterAd();
+          }
+        } catch (e) { /* noop */ }
+      }, 1000);
 
       // Nettoyage des cookies à chaque navigation complète
       window.addEventListener('load', () => {
