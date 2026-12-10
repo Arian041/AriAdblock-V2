@@ -202,6 +202,16 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || !message.type) return false;
 
+  // Normalise les alias camelCase envoyés par le popup pour éviter les états désynchronisés
+  let m = message;
+  const t = String(message.type || '').toLowerCase();
+  if (t === 'getstate') m = { type: 'GET_STATS' };
+  else if (t === 'setenabled') m = { type: 'TOGGLE_ENABLED', enabled: message.value };
+  else if (t === 'addwhitelist') m = { type: 'ADD_WHITELIST', domain: message.host || message.domain };
+  else if (t === 'removewhitelist') m = { type: 'REMOVE_WHITELIST', domain: message.host || message.domain };
+  else if (t === 'togglesite') m = { type: message.whitelisted ? 'REMOVE_WHITELIST' : 'ADD_WHITELIST', domain: message.host || message.domain };
+  message = m;
+
   switch (message.type) {
     case 'CLEAN_TRACKING_COOKIES': {
       // Supprime les cookies de tracking du domaine demandeur (permission "cookies")
@@ -212,7 +222,8 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         let removed = 0;
         for (const c of cookies || []) {
           if (names.includes(c.name)) {
-            chrome.cookies.remove({ url: (c.secure ? 'https://' : 'http://') + c.domain + c.path, name: c.name });
+            const host = String(c.domain || '').replace(/^\./, '');
+            chrome.cookies.remove({ url: (c.secure ? 'https://' : 'http://') + host + c.path, name: c.name });
             removed++;
           }
         }
